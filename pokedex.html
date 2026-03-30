@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pokédex">
+<meta name="theme-color" content="#E3350D">
+<title>Pokédex</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red:#E3350D; --red2:#FF5733; --red-dark:#B02808;
+  --yellow:#FFD700; --yellow2:#FFF9C4;
+  --blue:#1565C0; --blue-light:#42A5F5;
+  --white:#FFFFFF; --bg:#F0F2F5;
+  --text:#212121; --soft:#757575;
+  --shadow: 0 4px 20px rgba(0,0,0,0.1);
+  --shadow-lg: 0 8px 30px rgba(0,0,0,0.18);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100dvh;overflow-x:hidden;}
+
+/* ======== POKÉDEX SHELL ======== */
+.shell{
+  background:linear-gradient(170deg,#E3350D 0%,#B02808 55%,#8B1E06 100%);
+  min-height:100dvh; display:flex; flex-direction:column;
+  position:relative; overflow:hidden;
+}
+/* decorative pokeball shadow */
+.shell::before{
+  content:''; position:absolute;
+  width:340px; height:340px; border-radius:50%;
+  border:60px solid rgba(255,255,255,0.05);
+  top:-100px; right:-100px; pointer-events:none;
+}
+.shell::after{
+  content:''; position:absolute;
+  width:200px; height:200px; border-radius:50%;
+  border:35px solid rgba(0,0,0,0.07);
+  bottom:80px; left:-60px; pointer-events:none;
+}
+
+/* ======== TOP CHROME ======== */
+.top-chrome{padding:14px 16px 0; position:relative; z-index:10; flex-shrink:0;}
+
+/* Row 1: logo + eye + cam */
+.chrome-row1{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+
+.dex-eye{
+  width:52px; height:52px; border-radius:50%; flex-shrink:0;
+  background:radial-gradient(circle at 35% 35%, #90CAF9 0%, #1565C0 60%, #0D47A1 100%);
+  border:4px solid white;
+  box-shadow:0 0 0 3px rgba(0,0,0,0.15), 0 4px 14px rgba(21,101,192,0.6), inset 0 2px 5px rgba(0,0,0,0.3);
+  cursor:pointer; transition:transform 0.2s; position:relative;
+}
+.dex-eye::after{content:'';position:absolute;top:9px;left:11px;width:12px;height:9px;border-radius:50%;background:rgba(255,255,255,0.55);transform:rotate(-30deg);}
+.dex-eye:active{transform:scale(0.92);}
+
+.indicator-dots{display:flex;gap:5px;flex-shrink:0;}
+.idot{width:13px;height:13px;border-radius:50%;border:2px solid rgba(0,0,0,0.12);}
+.idot-r{background:#FF5252;} .idot-y{background:#FFD740;} .idot-g{background:#69F0AE;}
+
+.logo{
+  font-family:'Fredoka One',cursive; font-size:27px; color:white; flex:1;
+  text-shadow:2px 3px 0 rgba(0,0,0,0.2), 0 0 30px rgba(255,255,255,0.15);
+  letter-spacing:1px;
+}
+.logo span{color:var(--yellow);}
+
+.cam-icon-btn{
+  width:42px; height:42px; border-radius:50%; border:none;
+  background:var(--yellow); display:flex; align-items:center; justify-content:center;
+  cursor:pointer; flex-shrink:0; box-shadow:0 3px 10px rgba(0,0,0,0.25);
+  transition:transform 0.15s;
+}
+.cam-icon-btn:active{transform:scale(0.9);}
+.cam-icon-btn svg{color:#333;}
+
+/* Search */
+.search-bar{
+  background:white; border-radius:28px; padding:9px 16px;
+  display:flex; align-items:center; gap:9px;
+  box-shadow:0 3px 12px rgba(0,0,0,0.18); margin-bottom:12px;
+}
+.search-bar svg{color:#ccc; flex-shrink:0;}
+.search-bar input{flex:1;border:none;outline:none;font-family:'Nunito',sans-serif;font-size:16px;font-weight:700;color:var(--text);background:transparent;}
+.search-bar input::placeholder{color:#ccc;font-weight:600;}
+.search-clear{background:none;border:none;color:#ccc;cursor:pointer;font-size:16px;line-height:1;display:none;padding:0;}
+
+/* Game row */
+.game-row{display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+.game-row label{color:rgba(255,255,255,0.75);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;white-space:nowrap;}
+.game-sel{
+  flex:1; background:rgba(255,255,255,0.15); border:2px solid rgba(255,255,255,0.3);
+  border-radius:14px; color:white; padding:7px 12px;
+  font-family:'Nunito',sans-serif; font-size:13px; font-weight:800;
+  outline:none; cursor:pointer; appearance:none; -webkit-appearance:none;
+}
+.game-sel option{background:#C0280A;color:white;}
+
+.ai-open-btn{
+  background:white; border:none; border-radius:14px; color:var(--red);
+  padding:8px 13px; font-family:'Fredoka One',cursive; font-size:14px;
+  cursor:pointer; white-space:nowrap; display:flex; align-items:center; gap:4px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.2); transition:transform 0.15s;
+}
+.ai-open-btn:active{transform:scale(0.95);}
+
+/* Gen pills */
+.gen-pills{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:12px;}
+.gen-pills::-webkit-scrollbar{display:none;}
+.gen-pill{
+  padding:6px 14px; border-radius:20px; border:2px solid rgba(255,255,255,0.3);
+  font-family:'Fredoka One',cursive; font-size:13px;
+  color:rgba(255,255,255,0.75); background:rgba(255,255,255,0.1);
+  cursor:pointer; white-space:nowrap; transition:all 0.2s; flex-shrink:0;
+}
+.gen-pill.active{background:var(--yellow);color:#333;border-color:var(--yellow);box-shadow:0 2px 12px rgba(255,215,0,0.45);}
+
+/* ======== SCREEN ======== */
+.screen{
+  background:#E8EDF0;
+  border-radius:22px 22px 0 0;
+  flex:1; min-height:0; overflow-y:auto; overflow-x:hidden;
+  scrollbar-width:none; position:relative;
+  box-shadow:inset 0 3px 8px rgba(0,0,0,0.1);
+  padding-bottom:env(safe-area-inset-bottom,16px);
+}
+.screen::-webkit-scrollbar{display:none;}
+
+.screen-inner{background:linear-gradient(160deg,#EBF5EB 0%,#EAF0FB 100%);min-height:100%;}
+
+.count-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 16px 6px;
+}
+.count-lbl{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;color:#999;}
+.count-num{font-family:'Fredoka One',cursive;font-size:16px;color:var(--red);}
+
+/* ======== GRID ======== */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px;padding:6px 14px 20px;}
+
+/* ======== CARD ======== */
+.pcard{
+  background:white; border-radius:20px; overflow:hidden; cursor:pointer;
+  box-shadow:0 3px 10px rgba(0,0,0,0.07);
+  border:2px solid transparent;
+  transition:transform 0.2s,box-shadow 0.2s;
+  animation:popIn 0.35s ease both;
+}
+@keyframes popIn{from{transform:scale(0.82);opacity:0}to{transform:scale(1);opacity:1}}
+.pcard:active{transform:scale(0.95);}
+.pcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);}
+
+.card-top{
+  height:108px; position:relative; display:flex;
+  align-items:center; justify-content:center;
+  background:linear-gradient(135deg,#F3F4F6,#EDE9FE); overflow:hidden;
+}
+/* pokeball ring bg */
+.card-top::before{content:'';position:absolute;bottom:-28px;right:-28px;width:86px;height:86px;border-radius:50%;border:16px solid rgba(255,255,255,0.28);}
+.card-top::after{content:'';position:absolute;bottom:-12px;right:-12px;width:42px;height:42px;border-radius:50%;border:2px solid rgba(255,255,255,0.35);background:rgba(255,255,255,0.1);}
+
+.card-num{position:absolute;top:7px;left:10px;font-family:'Fredoka One',cursive;font-size:11px;color:rgba(0,0,0,0.18);}
+.card-img{
+  width:80px;height:80px;object-fit:contain;position:relative;z-index:1;
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,0.14));
+  transition:transform 0.3s; image-rendering:auto;
+}
+.pcard:hover .card-img{transform:translateY(-5px) scale(1.07);}
+
+.card-bot{padding:8px 10px 11px;background:white;}
+.card-name{font-family:'Fredoka One',cursive;font-size:14px;color:var(--text);text-transform:capitalize;margin-bottom:5px;line-height:1.2;}
+.type-row{display:flex;gap:4px;flex-wrap:wrap;}
+.tpill{font-family:'Nunito',sans-serif;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:0.4px;padding:2px 8px;border-radius:10px;color:white;}
+
+/* Skeletons */
+.skel{background:white;border-radius:20px;overflow:hidden;}
+.skel-top{height:108px;background:linear-gradient(90deg,#f0f0f0 25%,#e8e8e8 50%,#f0f0f0 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;}
+.skel-bot{padding:8px 10px 11px;}
+.skel-line{height:13px;border-radius:7px;margin-bottom:5px;background:linear-gradient(90deg,#f0f0f0 25%,#e8e8e8 50%,#f0f0f0 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;}
+.skel-line.s{width:55%;}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+.more-btn{
+  display:block;margin:0 auto 24px;
+  background:var(--red);color:white;border:none;
+  border-radius:22px;padding:13px 34px;
+  font-family:'Fredoka One',cursive;font-size:17px;
+  cursor:pointer;box-shadow:0 4px 16px rgba(227,53,13,0.35);
+  transition:transform 0.15s;
+}
+.more-btn:active{transform:scale(0.97);}
+
+.empty-state{text-align:center;padding:50px 20px;grid-column:1/-1;}
+.empty-state .ei{font-size:50px;margin-bottom:12px;}
+.empty-state h3{font-family:'Fredoka One',cursive;font-size:20px;color:#aaa;margin-bottom:6px;}
+.empty-state p{font-size:14px;color:#ccc;font-weight:700;}
+
+/* ======== DETAIL SHEET ======== */
+.overlay{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(0,0,0,0.45);backdrop-filter:blur(6px);
+  display:flex;align-items:flex-end;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity 0.3s;
+}
+.overlay.open{opacity:1;pointer-events:all;}
+
+.sheet{
+  background:white;border-radius:26px 26px 0 0;
+  width:100%;max-height:93dvh;overflow-y:auto;overflow-x:hidden;
+  scrollbar-width:none;
+  transform:translateY(100%);
+  transition:transform 0.42s cubic-bezier(0.34,1.1,0.64,1);
+  padding-bottom:env(safe-area-inset-bottom,16px);
+}
+.sheet::-webkit-scrollbar{display:none;}
+.overlay.open .sheet{transform:translateY(0);}
+
+/* hero */
+.d-hero{
+  position:relative;padding:22px 20px 0;
+  min-height:190px;overflow:hidden;
+}
+.d-hero-bg{position:absolute;inset:0;opacity:0.3;}
+.d-hero-ring{
+  position:absolute;bottom:-45px;right:-45px;
+  width:190px;height:190px;border-radius:50%;
+  border:38px solid rgba(255,255,255,0.2);
+}
+.d-close{
+  position:absolute;top:16px;right:16px;z-index:5;
+  background:rgba(0,0,0,0.07);border:none;border-radius:50%;
+  width:36px;height:36px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:18px;color:rgba(0,0,0,0.4);transition:background 0.2s;
+}
+.d-close:hover{background:rgba(0,0,0,0.13);}
+.d-num{font-family:'Fredoka One',cursive;font-size:12px;color:rgba(0,0,0,0.28);margin-bottom:2px;position:relative;z-index:2;}
+.d-name{font-family:'Fredoka One',cursive;font-size:32px;color:#1a1a1a;text-transform:capitalize;margin-bottom:8px;position:relative;z-index:2;line-height:1;}
+.d-types{display:flex;gap:7px;position:relative;z-index:2;margin-bottom:14px;}
+.d-tpill{font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;text-transform:uppercase;padding:4px 14px;border-radius:14px;color:white;letter-spacing:0.5px;}
+.d-img-wrap{position:relative;z-index:2;text-align:center;}
+.d-img{width:168px;height:168px;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,0.18));animation:float 3s ease-in-out infinite;image-rendering:auto;}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+/* tabs */
+.tab-bar{display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid #F0F0F0;padding:0 20px;gap:0;}
+.tab-bar::-webkit-scrollbar{display:none;}
+.tab-b{padding:13px 17px;border:none;background:none;font-family:'Fredoka One',cursive;font-size:14px;color:#bbb;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-2px;letter-spacing:0.5px;transition:all 0.2s;}
+.tab-b.on{color:var(--red);border-bottom-color:var(--red);}
+
+.tab-p{display:none;padding:18px 20px;}
+.tab-p.on{display:block;}
+
+/* about */
+.desc-box{font-size:15px;line-height:1.65;color:#555;background:#F9F9F9;border-radius:16px;padding:14px 16px;margin-bottom:16px;font-weight:600;border:1px solid #F0F0F0;}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.ibox{background:#F9F9F9;border-radius:14px;padding:12px;border:1px solid #F0F0F0;}
+.ibox-lbl{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;color:#bbb;margin-bottom:3px;}
+.ibox-val{font-family:'Fredoka One',cursive;font-size:16px;color:var(--text);}
+.sec{font-family:'Fredoka One',cursive;font-size:15px;color:#333;margin:14px 0 8px;display:flex;align-items:center;gap:5px;}
+.eff-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px;}
+.eff-t{display:flex;align-items:center;gap:4px;padding:4px 10px;border-radius:12px;font-size:11px;font-weight:800;}
+.eff-t.w{background:#FFEBEE;color:#C62828;}
+.eff-t.r{background:#E8F5E9;color:#1B5E20;}
+.eff-t.i{background:#F5F5F5;color:#9E9E9E;}
+.hr{height:1px;background:#F0F0F0;margin:12px 0;}
+
+/* stats */
+.sb{margin-bottom:10px;}
+.sh{display:flex;justify-content:space-between;margin-bottom:4px;}
+.sn{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;color:#aaa;}
+.sv{font-family:'Fredoka One',cursive;font-size:15px;color:var(--text);}
+.st{height:8px;background:#F0F0F0;border-radius:4px;overflow:hidden;}
+.sf{height:100%;border-radius:4px;transition:width 0.9s cubic-bezier(0.34,1.56,0.64,1);}
+
+/* evo */
+.evo-chain{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:8px;padding:8px 0;}
+.evo-n{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;padding:10px;border-radius:16px;background:#F9F9F9;border:2px solid #F0F0F0;transition:all 0.2s;min-width:78px;}
+.evo-n:hover,.evo-n.cur{background:#FFFDE7;border-color:var(--yellow);box-shadow:0 2px 10px rgba(255,215,0,0.3);}
+.evo-sprite{width:64px;height:64px;object-fit:contain;image-rendering:auto;}
+.evo-nm{font-family:'Fredoka One',cursive;font-size:12px;color:var(--text);text-transform:capitalize;}
+.evo-arr{display:flex;flex-direction:column;align-items:center;gap:1px;}
+.evo-arrow{font-size:20px;color:#DDD;}
+.evo-lv{font-size:10px;font-weight:800;color:var(--red);}
+
+/* moves */
+.mgame{font-size:11px;font-weight:800;color:#aaa;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;display:flex;align-items:center;gap:5px;}
+.mgame span{color:var(--red);}
+.mitem{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;margin-bottom:5px;background:#F9F9F9;border:1px solid #F0F0F0;}
+.mlv{font-family:'Fredoka One',cursive;font-size:14px;color:var(--red);min-width:30px;text-align:center;}
+.mnm{font-size:14px;font-weight:800;color:var(--text);text-transform:capitalize;flex:1;}
+.no-mv{text-align:center;padding:22px;color:#bbb;font-size:14px;font-weight:700;}
+
+/* ======== AI MODAL ======== */
+.ai-overlay{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,0.55);backdrop-filter:blur(8px);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s;}
+.ai-overlay.open{opacity:1;pointer-events:all;}
+.ai-sheet{background:#FFFDE7;border-radius:26px 26px 0 0;width:100%;height:88dvh;display:flex;flex-direction:column;transform:translateY(100%);transition:transform 0.42s cubic-bezier(0.34,1.1,0.64,1);overflow:hidden;border-top:4px solid var(--yellow);}
+.ai-overlay.open .ai-sheet{transform:translateY(0);}
+.ai-hdr{background:linear-gradient(135deg,#FFD700,#FFAB00);padding:14px 18px;display:flex;align-items:center;gap:10px;}
+.ai-hdr-ico{font-size:28px;}
+.ai-hdr-txt h3{font-family:'Fredoka One',cursive;font-size:18px;color:white;text-shadow:0 1px 3px rgba(0,0,0,0.2);}
+.ai-hdr-txt p{font-size:11px;font-weight:800;color:rgba(255,255,255,0.8);text-transform:uppercase;letter-spacing:0.5px;}
+.ai-hclose{margin-left:auto;background:rgba(255,255,255,0.28);border:none;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:white;}
+.ai-gbar{background:#FFF8E1;padding:8px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(0,0,0,0.05);}
+.ai-gbar label{font-size:11px;font-weight:800;color:#aaa;text-transform:uppercase;white-space:nowrap;}
+.ai-gsel{flex:1;background:white;border:2px solid var(--yellow);border-radius:12px;padding:6px 10px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;color:#333;outline:none;cursor:pointer;appearance:none;}
+.ai-gsel option{background:white;}
+.ai-quick{padding:8px 12px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;background:#FFF8E1;border-bottom:1px solid rgba(0,0,0,0.04);}
+.ai-quick::-webkit-scrollbar{display:none;}
+.ai-qchip{padding:6px 12px;border-radius:16px;font-size:12px;font-weight:800;background:white;border:2px solid var(--yellow);color:#FF8F00;cursor:pointer;white-space:nowrap;}
+.ai-qchip:active{background:#FFF8E1;}
+.ai-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;scrollbar-width:none;background:#FFFDE7;}
+.ai-msgs::-webkit-scrollbar{display:none;}
+.bubble{max-width:88%;padding:12px 16px;border-radius:20px;font-size:14px;line-height:1.55;font-weight:600;}
+.bubble.u{background:linear-gradient(135deg,var(--red),#FF5733);color:white;align-self:flex-end;border-bottom-right-radius:5px;box-shadow:0 3px 10px rgba(227,53,13,0.28);}
+.bubble.b{background:white;color:#333;align-self:flex-start;border-bottom-left-radius:5px;box-shadow:0 2px 8px rgba(0,0,0,0.07);border:1px solid #F0F0F0;}
+.typing-bub{background:white;border-radius:20px;border-bottom-left-radius:5px;padding:14px 18px;align-self:flex-start;display:flex;gap:5px;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,0.07);}
+.tdot{width:8px;height:8px;border-radius:50%;background:#DDD;animation:dotB 1.2s infinite;}
+.tdot:nth-child(2){animation-delay:0.2s}.tdot:nth-child(3){animation-delay:0.4s}
+@keyframes dotB{0%,80%,100%{transform:scale(0.8);background:#DDD}40%{transform:scale(1.1);background:var(--yellow)}}
+.ai-inp-row{padding:12px 14px;background:white;border-top:2px solid #FFF8E1;display:flex;gap:8px;align-items:flex-end;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));}
+.ai-ta{flex:1;background:#F9F9F9;border:2px solid #EEE;border-radius:18px;padding:10px 14px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;color:#333;outline:none;resize:none;max-height:90px;min-height:42px;overflow-y:auto;line-height:1.4;transition:border-color 0.2s;}
+.ai-ta:focus{border-color:var(--yellow);}
+.ai-ta::placeholder{color:#ccc;}
+.ai-send{width:44px;height:44px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--red),var(--red2));display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;box-shadow:0 3px 10px rgba(227,53,13,0.35);transition:transform 0.15s;}
+.ai-send:active{transform:scale(0.9);}
+.ai-send svg{color:white;}
+
+/* ======== CAM MODAL ======== */
+.cam-ov{position:fixed;inset:0;z-index:400;background:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s;padding:22px;}
+.cam-ov.open{opacity:1;pointer-events:all;}
+.cam-close{position:absolute;top:20px;right:20px;background:rgba(255,255,255,0.1);border:none;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:20px;color:white;}
+.cam-ttl{font-family:'Fredoka One',cursive;font-size:22px;color:var(--yellow);text-align:center;margin-bottom:5px;}
+.cam-sub{color:rgba(255,255,255,0.45);font-size:13px;font-weight:700;text-align:center;margin-bottom:18px;}
+.cam-frame{width:100%;max-width:290px;aspect-ratio:1;border-radius:22px;background:#222;border:3px solid rgba(255,255,255,0.08);overflow:hidden;margin-bottom:14px;display:flex;align-items:center;justify-content:center;}
+#cam-ph{font-size:52px;opacity:0.2;}
+#cam-prev{width:100%;height:100%;object-fit:cover;display:none;}
+.cam-result{background:#1e1e1e;border-radius:18px;padding:14px;width:100%;max-width:290px;text-align:center;margin-bottom:14px;display:none;border:2px solid rgba(255,215,0,0.25);}
+.cam-result h3{font-family:'Fredoka One',cursive;font-size:22px;color:var(--yellow);margin-bottom:3px;text-transform:capitalize;}
+.cam-result p{color:rgba(255,255,255,0.4);font-size:12px;font-weight:700;}
+.cam-vbtn{margin-top:10px;background:var(--yellow);border:none;border-radius:12px;padding:8px 20px;font-family:'Fredoka One',cursive;font-size:15px;cursor:pointer;color:#333;transition:transform 0.15s;}
+.cam-vbtn:active{transform:scale(0.97);}
+.cam-btns{display:flex;gap:10px;width:100%;max-width:290px;}
+.cbtn-s{flex:1;padding:13px;border-radius:16px;border:2px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.07);color:white;font-family:'Fredoka One',cursive;font-size:15px;cursor:pointer;transition:transform 0.15s;}
+.cbtn-s:active{transform:scale(0.97);}
+.cbtn-p{flex:1;padding:13px;border-radius:16px;border:none;background:var(--yellow);color:#333;font-family:'Fredoka One',cursive;font-size:15px;cursor:pointer;transition:transform 0.15s;box-shadow:0 3px 12px rgba(255,215,0,0.4);}
+.cbtn-p:active{transform:scale(0.97);}
+.cbtn-p:disabled{opacity:0.4;}
+#cam-fin{display:none;}
+</style>
+</head>
+<body>
+<div class="shell">
+  <!-- BG decorative dots -->
+
+  <!-- ===== TOP CHROME ===== -->
+  <div class="top-chrome">
+    <!-- Row 1 -->
+    <div class="chrome-row1">
+      <div class="dex-eye" onclick="openCam()"></div>
+      <div class="indicator-dots">
+        <div class="idot idot-r"></div>
+        <div class="idot idot-y"></div>
+        <div class="idot idot-g"></div>
+      </div>
+      <div class="logo">Poké<span>DEX</span></div>
+      <button class="cam-icon-btn" onclick="openCam()">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      </button>
+    </div>
+
+    <!-- Search -->
+    <div class="search-bar">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input id="srch" type="text" placeholder="Search Pokémon name or #…">
+      <button class="search-clear" id="srch-clr" onclick="clrSearch()">✕</button>
+    </div>
+
+    <!-- Game row -->
+    <div class="game-row">
+      <label>🎮 Game</label>
+      <select class="game-sel" id="gsel" onchange="onGame()">
+        <optgroup label="─── Game Boy ───">
+          <option value="red-blue">🔴 Red / Blue</option>
+          <option value="yellow">⚡ Yellow</option>
+          <option value="gold-silver">🌟 Gold / Silver</option>
+          <option value="crystal">💎 Crystal</option>
+        </optgroup>
+        <optgroup label="─── GBA ───">
+          <option value="ruby-sapphire">♦️ Ruby / Sapphire</option>
+          <option value="emerald">💚 Emerald</option>
+          <option value="firered-leafgreen">🔥 FireRed / LeafGreen</option>
+        </optgroup>
+        <optgroup label="─── Nintendo DS ───">
+          <option value="diamond-pearl">💠 Diamond / Pearl</option>
+          <option value="platinum">🌑 Platinum</option>
+          <option value="heartgold-soulsilver">💛 HeartGold / SoulSilver</option>
+          <option value="black-white">⚫ Black / White</option>
+          <option value="black-2-white-2">🌀 Black 2 / White 2</option>
+        </optgroup>
+        <optgroup label="─── Nintendo 3DS ───">
+          <option value="x-y">🔵 X / Y</option>
+          <option value="omega-ruby-alpha-sapphire">🔴 Omega Ruby / Alpha Sapphire</option>
+          <option value="sun-moon">☀️ Sun / Moon</option>
+          <option value="ultra-sun-ultra-moon">🌙 Ultra Sun / Ultra Moon</option>
+        </optgroup>
+        <optgroup label="─── Nintendo Switch ───">
+          <option value="lets-go">🐾 Let's Go Pikachu / Eevee</option>
+          <option value="sword-shield">⚔️ Sword / Shield</option>
+          <option value="brilliant-diamond-shining-pearl">✨ Brilliant Diamond / Shining Pearl</option>
+          <option value="legends-arceus">🏔️ Legends: Arceus</option>
+          <option value="scarlet-violet">🟠 Scarlet / Violet</option>
+        </optgroup>
+      </select>
+      <button class="ai-open-btn" onclick="openAI()">🤖 Ask AI</button>
+    </div>
+
+    <!-- Gen pills -->
+    <div class="gen-pills" id="gpills">
+      <button class="gen-pill active" data-gen="all" onclick="setGen(this,'all')">⚡ All</button>
+      <button class="gen-pill" data-gen="1" onclick="setGen(this,'1')">Gen I</button>
+      <button class="gen-pill" data-gen="2" onclick="setGen(this,'2')">Gen II</button>
+      <button class="gen-pill" data-gen="3" onclick="setGen(this,'3')">Gen III</button>
+      <button class="gen-pill" data-gen="4" onclick="setGen(this,'4')">Gen IV</button>
+      <button class="gen-pill" data-gen="5" onclick="setGen(this,'5')">Gen V</button>
+      <button class="gen-pill" data-gen="6" onclick="setGen(this,'6')">Gen VI</button>
+      <button class="gen-pill" data-gen="7" onclick="setGen(this,'7')">Gen VII</button>
+      <button class="gen-pill" data-gen="8" onclick="setGen(this,'8')">Gen VIII</button>
+      <button class="gen-pill" data-gen="9" onclick="setGen(this,'9')">Gen IX</button>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN ===== -->
+  <div class="screen">
+    <div class="screen-inner">
+      <div class="count-bar">
+        <span class="count-lbl">Showing</span>
+        <span class="count-num" id="cnt">— Pokémon</span>
+      </div>
+      <div class="pgrid" id="pgrid"></div>
+      <button class="more-btn" id="more-btn" onclick="loadMore()" style="display:none">Load More ↓</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DETAIL SHEET ===== -->
+<div class="overlay" id="det-ov">
+  <div class="sheet" id="det-sh">
+    <div class="d-hero" id="dh">
+      <div class="d-hero-bg" id="dhbg"></div>
+      <div class="d-hero-ring"></div>
+      <button class="d-close" onclick="closeDet()">✕</button>
+      <div class="d-num" id="dnum">#001</div>
+      <div class="d-name" id="dname">Bulbasaur</div>
+      <div class="d-types" id="dtypes"></div>
+      <div class="d-img-wrap">
+        <img class="d-img" id="dimg" src="" alt="">
+      </div>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-b on" onclick="showT('about')">About</button>
+      <button class="tab-b" onclick="showT('stats')">Stats</button>
+      <button class="tab-b" onclick="showT('evo')">Evolution</button>
+      <button class="tab-b" onclick="showT('moves')">Moves</button>
+    </div>
+
+    <div class="tab-p on" id="tp-about">
+      <div class="desc-box" id="ddesc">Loading…</div>
+      <div class="info-grid">
+        <div class="ibox"><div class="ibox-lbl">Height</div><div class="ibox-val" id="dh_">—</div></div>
+        <div class="ibox"><div class="ibox-lbl">Weight</div><div class="ibox-val" id="dw">—</div></div>
+        <div class="ibox"><div class="ibox-lbl">Category</div><div class="ibox-val" id="dgen" style="font-size:13px">—</div></div>
+        <div class="ibox"><div class="ibox-lbl">Abilities</div><div class="ibox-val" id="dab" style="font-size:12px">—</div></div>
+      </div>
+      <div class="sec">⚡ Weaknesses</div><div class="eff-row" id="dwk"></div>
+      <div class="hr"></div>
+      <div class="sec">🛡 Resistances</div><div class="eff-row" id="drs"></div>
+      <div class="hr"></div>
+      <div class="sec">🚫 Immunities</div><div class="eff-row" id="dim"></div>
+    </div>
+
+    <div class="tab-p" id="tp-stats"><div id="dstats"></div></div>
+    <div class="tab-p" id="tp-evo"><div class="evo-chain" id="devo"></div></div>
+    <div class="tab-p" id="tp-moves">
+      <div class="mgame">Moves by level-up · <span id="dmgame">—</span></div>
+      <div id="dmoves"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== AI MODAL ===== -->
+<div class="ai-overlay" id="ai-ov">
+  <div class="ai-sheet">
+    <div class="ai-hdr">
+      <div class="ai-hdr-ico">🤖</div>
+      <div class="ai-hdr-txt"><h3>Pokémon Guide</h3><p>Ask anything about the games!</p></div>
+      <button class="ai-hclose" onclick="closeAI()">✕</button>
+    </div>
+    <div class="ai-gbar">
+      <label>Game:</label>
+      <select class="ai-gsel" id="ai-gs">
+        <option value="Red/Blue">🔴 Red / Blue</option>
+        <option value="Yellow">⚡ Yellow</option>
+        <option value="Gold/Silver">🌟 Gold / Silver</option>
+        <option value="Crystal">💎 Crystal</option>
+        <option value="Ruby/Sapphire">♦️ Ruby / Sapphire</option>
+        <option value="Emerald">💚 Emerald</option>
+        <option value="FireRed/LeafGreen">🔥 FireRed / LeafGreen</option>
+        <option value="Diamond/Pearl">💠 Diamond / Pearl</option>
+        <option value="Platinum">🌑 Platinum</option>
+        <option value="HeartGold/SoulSilver">💛 HeartGold / SoulSilver</option>
+        <option value="Black/White">⚫ Black / White</option>
+        <option value="Black2/White2">🌀 Black 2 / White 2</option>
+        <option value="X/Y">🔵 X / Y</option>
+        <option value="Omega Ruby/Alpha Sapphire">🔴 Omega Ruby / Alpha Sapphire</option>
+        <option value="Sun/Moon">☀️ Sun / Moon</option>
+        <option value="Ultra Sun/Ultra Moon">🌙 Ultra Sun / Ultra Moon</option>
+        <option value="Let's Go Pikachu/Let's Go Eevee">🐾 Let's Go Pikachu / Eevee</option>
+        <option value="Sword/Shield">⚔️ Sword / Shield</option>
+        <option value="Brilliant Diamond/Shining Pearl">✨ Brilliant Diamond / Shining Pearl</option>
+        <option value="Legends: Arceus">🏔️ Legends: Arceus</option>
+        <option value="Scarlet/Violet">🟠 Scarlet / Violet</option>
+      </select>
+    </div>
+    <div class="ai-quick">
+      <button class="ai-qchip" onclick="qask(this)">Where is the Poké Flute? 🎵</button>
+      <button class="ai-qchip" onclick="qask(this)">How to beat the Elite Four?</button>
+      <button class="ai-qchip" onclick="qask(this)">Where to find Eevee?</button>
+      <button class="ai-qchip" onclick="qask(this)">Best starter Pokémon?</button>
+      <button class="ai-qchip" onclick="qask(this)">How to get HM Surf?</button>
+      <button class="ai-qchip" onclick="qask(this)">How to evolve Haunter?</button>
+      <button class="ai-qchip" onclick="qask(this)">How to catch a shiny?</button>
+    </div>
+    <div class="ai-msgs" id="ai-msgs">
+      <div class="bubble b">👋 Hi! I'm your Pokémon guide! Ask me anything — walkthrough help, where to find items, how to evolve Pokémon, gym battle tips, and more! 🎮 Pick your game above!</div>
+    </div>
+    <div class="ai-inp-row">
+      <textarea class="ai-ta" id="ai-ta" placeholder="Ask anything about Pokémon…" rows="1"
+        onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAI();}"></textarea>
+      <button class="ai-send" onclick="sendAI()">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CAM MODAL ===== -->
+<div class="cam-ov" id="cam-ov">
+  <button class="cam-close" onclick="closeCam()">✕</button>
+  <div class="cam-ttl">📷 Who's That Pokémon?</div>
+  <div class="cam-sub">Upload or take a photo to identify it!</div>
+  <div class="cam-frame">
+    <div id="cam-ph">📷</div>
+    <img id="cam-prev" alt="">
+  </div>
+  <div class="cam-result" id="cam-res">
+    <p style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;color:rgba(255,255,255,0.35);margin-bottom:4px">Identified as</p>
+    <h3 id="cam-rn">—</h3>
+    <p id="cam-rp">—</p>
+    <button class="cam-vbtn" onclick="gotoId()">View in Pokédex 👉</button>
+  </div>
+  <div class="cam-btns">
+    <button class="cbtn-s" onclick="document.getElementById('cam-fin').click()">📁 Upload Photo</button>
+    <button class="cbtn-p" id="cam-idbtn" onclick="runId()" disabled>🔍 Identify!</button>
+  </div>
+  <input type="file" id="cam-fin" accept="image/*" capture="environment" onchange="onCamFile(event)">
+</div>
+
+<script>
+// ===== CONSTANTS =====
+const GR={1:[1,151],2:[152,251],3:[252,386],4:[387,493],5:[494,649],6:[650,721],7:[722,809],8:[810,905],9:[906,1025]};
+const TC={
+  normal:{fighting:2,ghost:0},fire:{water:2,ground:2,rock:2,fire:.5,grass:.5,ice:.5,bug:.5,steel:.5,fairy:.5},
+  water:{electric:2,grass:2,fire:.5,water:.5,ice:.5,steel:.5},electric:{ground:2,electric:.5,flying:.5,steel:.5},
+  grass:{fire:2,ice:2,poison:2,flying:2,bug:2,water:.5,electric:.5,grass:.5,ground:.5},
+  ice:{fire:2,fighting:2,rock:2,steel:2,ice:.5},fighting:{flying:2,psychic:2,fairy:2,bug:.5,rock:.5,dark:.5},
+  poison:{ground:2,psychic:2,fighting:.5,poison:.5,bug:.5,grass:.5,fairy:.5},
+  ground:{water:2,grass:2,ice:2,electric:0,poison:.5,rock:.5},flying:{electric:2,ice:2,rock:2,ground:0,fighting:.5,bug:.5,grass:.5},
+  psychic:{bug:2,ghost:2,dark:2,fighting:.5,psychic:.5},bug:{fire:2,flying:2,rock:2,fighting:.5,ground:.5,grass:.5},
+  rock:{water:2,grass:2,fighting:2,ground:2,steel:2,normal:.5,fire:.5,poison:.5,flying:.5},
+  ghost:{ghost:2,dark:2,normal:0,fighting:0,poison:.5,bug:.5},dragon:{ice:2,dragon:2,fairy:2,fire:.5,water:.5,electric:.5,grass:.5},
+  dark:{fighting:2,bug:2,fairy:2,ghost:.5,dark:.5,psychic:0},
+  steel:{fire:2,fighting:2,ground:2,normal:.5,grass:.5,ice:.5,flying:.5,psychic:.5,bug:.5,rock:.5,dragon:.5,steel:.5,fairy:.5,poison:0,electric:.5},
+  fairy:{poison:2,steel:2,fighting:.5,bug:.5,dark:.5,dragon:0}
+};
+const TCOL={normal:'#A8A878',fire:'#F08030',water:'#6890F0',electric:'#F8D030',grass:'#78C850',ice:'#98D8D8',fighting:'#C03028',poison:'#A040A0',ground:'#E0C068',flying:'#A890F0',psychic:'#F85888',bug:'#A8B820',rock:'#B8A038',ghost:'#705898',dragon:'#7038F8',dark:'#705848',steel:'#B8B8D0',fairy:'#EE99AC'};
+const SCOL={hp:'#FF5959',attack:'#F5AC78',defense:'#FAE078','special-attack':'#9DB7F5','special-defense':'#A7DB8D',speed:'#FA92B2'};
+const SNMS={hp:'HP',attack:'ATK',defense:'DEF','special-attack':'Sp.ATK','special-defense':'Sp.DEF',speed:'SPD'};
+const GVMAP={'red-blue':'red-blue','yellow':'yellow','gold-silver':'gold-silver','crystal':'crystal','ruby-sapphire':'ruby-sapphire','emerald':'emerald','firered-leafgreen':'firered-leafgreen','diamond-pearl':'diamond-pearl','platinum':'platinum','heartgold-soulsilver':'heartgold-soulsilver','black-white':'black-white','black-2-white-2':'black-2-white-2','x-y':'x-y','omega-ruby-alpha-sapphire':'omega-ruby-alpha-sapphire','sun-moon':'sun-moon','ultra-sun-ultra-moon':'ultra-sun-ultra-moon','lets-go':'lets-go-pikachu-lets-go-eevee','sword-shield':'sword-shield','brilliant-diamond-shining-pearl':'brilliant-diamond-and-shining-pearl','legends-arceus':'legends-arceus','scarlet-violet':'scarlet-violet'};
+
+// ===== STATE =====
+let allPkmn=[], curGen='all', curGame='red-blue', offset=0, tcache={}, aiHist=[], identId=null;
+const PAGE=40;
+
+// ===== BOOT =====
+document.addEventListener('DOMContentLoaded',async()=>{
+  showSkel(PAGE);
+  try{
+    const r=await fetch('https://pokeapi.co/api/v2/pokemon?limit=1025&offset=0');
+    const d=await r.json();
+    allPkmn=d.results.map((p,i)=>({name:p.name,id:i+1}));
+    renderGrid();
+  }catch(e){
+    document.getElementById('pgrid').innerHTML='<div class="empty-state"><div class="ei">😵</div><h3>No connection!</h3><p>Check your internet and reload.</p></div>';
+  }
+  const si=document.getElementById('srch');
+  si.addEventListener('input',debounce(()=>{document.getElementById('srch-clr').style.display=si.value?'block':'none';renderGrid();},260));
+});
+
+function clrSearch(){const s=document.getElementById('srch');s.value='';document.getElementById('srch-clr').style.display='none';renderGrid();}
+function showSkel(n){document.getElementById('pgrid').innerHTML=Array(n).fill('<div class="skel"><div class="skel-top"></div><div class="skel-bot"><div class="skel-line"></div><div class="skel-line s"></div></div></div>').join('');}
+
+function getFilt(){
+  let l=allPkmn;
+  if(curGen!=='all'){const[a,b]=GR[curGen];l=l.filter(p=>p.id>=a&&p.id<=b);}
+  const q=document.getElementById('srch').value.trim().toLowerCase();
+  if(q)l=l.filter(p=>p.name.includes(q)||String(p.id).includes(q));
+  return l;
+}
+
+function renderGrid(){
+  const l=getFilt(); offset=0;
+  const g=document.getElementById('pgrid'); g.innerHTML='';
+  document.getElementById('cnt').textContent=l.length+' Pokémon';
+  if(!l.length){g.innerHTML='<div class="empty-state"><div class="ei">🔍</div><h3>No Pokémon found</h3><p>Try a different name or filter</p></div>';document.getElementById('more-btn').style.display='none';return;}
+  l.slice(0,PAGE).forEach((p,i)=>{const c=mkCard(p.id,p.name);c.style.animationDelay=(i*15)+'ms';g.appendChild(c);});
+  offset=PAGE;
+  document.getElementById('more-btn').style.display=offset<l.length?'block':'none';
+}
+
+function loadMore(){
+  const l=getFilt(),g=document.getElementById('pgrid');
+  l.slice(offset,offset+PAGE).forEach((p,i)=>{const c=mkCard(p.id,p.name);c.style.animationDelay=(i*12)+'ms';g.appendChild(c);});
+  offset+=PAGE;
+  if(offset>=l.length)document.getElementById('more-btn').style.display='none';
+}
+
+function mkCard(id,name){
+  const d=document.createElement('div');
+  d.className='pcard';
+  d.innerHTML=`<div class="card-top" id="ctop-${id}"><span class="card-num">#${String(id).padStart(3,'0')}</span><img class="card-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png" alt="${name}" loading="lazy" onerror="this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png'"></div><div class="card-bot"><div class="card-name">${name}</div><div class="type-row" id="ctr-${id}"><span style="display:inline-block;height:14px;width:44px;border-radius:8px;background:#F0F0F0"></span></div></div>`;
+  d.onclick=()=>openDet(id);
+  fetchTypes(id);
+  return d;
+}
+
+async function fetchTypes(id){
+  if(tcache[id]){applyTypes(id,tcache[id].types);return;}
+  try{
+    const r=await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`);
+    const d=await r.json();
+    const types=d.types.map(t=>t.type.name);
+    tcache[id]={types,raw:d};
+    applyTypes(id,types);
+    const top=document.getElementById('ctop-'+id);
+    if(top)top.style.background=`linear-gradient(135deg,${TCOL[types[0]]}22,${TCOL[types[1]||types[0]]}33)`;
+    const card=top?.parentElement;
+    if(card)card.style.borderColor=TCOL[types[0]]+'44';
+  }catch(e){}
+}
+
+function applyTypes(id,types){
+  const el=document.getElementById('ctr-'+id);
+  if(!el)return;
+  el.innerHTML=types.map(t=>`<span class="tpill" style="background:${TCOL[t]||'#888'}">${t}</span>`).join('');
+}
+
+function setGen(btn,gen){
+  document.querySelectorAll('.gen-pill').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); curGen=gen; renderGrid();
+}
+function onGame(){curGame=document.getElementById('gsel').value;}
+
+// ===== DETAIL =====
+async function openDet(id){
+  document.getElementById('det-ov').classList.add('open');
+  document.body.style.overflow='hidden';
+  showT('about');
+
+  const nm=allPkmn[id-1]?.name||'';
+  document.getElementById('dnum').textContent='#'+String(id).padStart(3,'0');
+  document.getElementById('dname').textContent=nm;
+  document.getElementById('dimg').src=`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
+  ['dtypes','dwk','drs','dim'].forEach(x=>document.getElementById(x).innerHTML='');
+  ['ddesc','dh_','dw','dgen','dab'].forEach(x=>document.getElementById(x).textContent='Loading…');
+  document.getElementById('dstats').innerHTML='<p style="color:#ccc;padding:20px;text-align:center;font-weight:700">Loading…</p>';
+  document.getElementById('devo').innerHTML='<p style="color:#ccc;padding:20px;text-align:center;font-weight:700">Loading…</p>';
+  document.getElementById('dmoves').innerHTML='<p style="color:#ccc;padding:20px;text-align:center;font-weight:700">Loading…</p>';
+
+  let pk=tcache[id]?.raw||await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`).then(r=>r.json());
+  if(!tcache[id])tcache[id]={};tcache[id].raw=pk;
+  const sp=await fetch(pk.species.url).then(r=>r.json());
+
+  const types=pk.types.map(t=>t.type.name);
+  document.getElementById('dtypes').innerHTML=types.map(t=>`<span class="d-tpill" style="background:${TCOL[t]||'#888'}">${t}</span>`).join('');
+  document.getElementById('dhbg').style.background=TCOL[types[0]]||'#ccc';
+
+  const desc=sp.flavor_text_entries.find(e=>e.language.name==='en');
+  document.getElementById('ddesc').textContent=desc?desc.flavor_text.replace(/[\f\n]/g,' '):'No description.';
+  document.getElementById('dh_').textContent=(pk.height/10).toFixed(1)+' m';
+  document.getElementById('dw').textContent=(pk.weight/10).toFixed(1)+' kg';
+  const gn=sp.genera?.find(g=>g.language.name==='en');
+  document.getElementById('dgen').textContent=gn?gn.genus:'—';
+  document.getElementById('dab').textContent=pk.abilities.map(a=>a.ability.name.replace(/-/g,' ')).join(', ');
+
+  // Effectiveness
+  const ef={};
+  types.forEach(t=>Object.entries(TC[t]||{}).forEach(([a,m])=>ef[a]=(ef[a]||1)*m));
+  const wk=[],rs=[],im=[];
+  Object.entries(ef).forEach(([t,m])=>{if(m===0)im.push(t);else if(m<1)rs.push({t,m});else if(m>1)wk.push({t,m});});
+  const mkE=(t,cls,l)=>`<span class="eff-t ${cls}"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${TCOL[t]||'#888'}"></span>${t} <b>${l}</b></span>`;
+  document.getElementById('dwk').innerHTML=wk.length?wk.map(({t,m})=>mkE(t,'w',m>=4?'4×':'2×')).join(''):'<span style="color:#ccc;font-size:13px;font-weight:700">None</span>';
+  document.getElementById('drs').innerHTML=rs.length?rs.map(({t,m})=>mkE(t,'r',m<=.25?'¼×':'½×')).join(''):'<span style="color:#ccc;font-size:13px;font-weight:700">None</span>';
+  document.getElementById('dim').innerHTML=im.length?im.map(t=>mkE(t,'i','0×')).join(''):'<span style="color:#ccc;font-size:13px;font-weight:700">None</span>';
+
+  // Stats
+  document.getElementById('dstats').innerHTML=pk.stats.map(s=>{
+    const k=s.stat.name,v=s.base_stat,p=Math.min(100,(v/255)*100);
+    return `<div class="sb"><div class="sh"><span class="sn">${SNMS[k]||k}</span><span class="sv">${v}</span></div><div class="st"><div class="sf" style="width:${p}%;background:${SCOL[k]||'#aaa'}"></div></div></div>`;
+  }).join('');
+
+  // Moves
+  const vg=GVMAP[curGame]||curGame;
+  const gl=document.getElementById('gsel');
+  document.getElementById('dmgame').textContent=gl.options[gl.selectedIndex]?.text.replace(/^[^a-zA-Z]*/,'').trim()||curGame;
+  doMoves(pk.moves,vg);
+
+  // Evo async
+  doEvo(sp.evolution_chain.url,id);
+}
+
+function doMoves(moves,vg){
+  const lm=moves.filter(m=>m.version_group_details.some(d=>d.move_learn_method.name==='level-up'&&d.version_group.name===vg))
+    .map(m=>{const d=m.version_group_details.find(x=>x.move_learn_method.name==='level-up'&&x.version_group.name===vg);return{name:m.move.name,lv:d.level_learned_at};})
+    .sort((a,b)=>a.lv-b.lv);
+  if(!lm.length){
+    const fb=moves.filter(m=>m.version_group_details.some(d=>d.move_learn_method.name==='level-up'))
+      .map(m=>{const d=m.version_group_details.find(x=>x.move_learn_method.name==='level-up');return{name:m.move.name,lv:d.level_learned_at};}).sort((a,b)=>a.lv-b.lv).slice(0,20);
+    if(!fb.length){document.getElementById('dmoves').innerHTML='<div class="no-mv">No moves found for this game version.<br>Try selecting a different game.</div>';return;}
+    document.getElementById('dmoves').innerHTML='<div class="no-mv" style="margin-bottom:8px;font-size:12px">Showing moves from another version:</div>'+fb.map(r=>`<div class="mitem"><span class="mlv">${r.lv||'—'}</span><span class="mnm">${r.name.replace(/-/g,' ')}</span></div>`).join('');
+    return;
+  }
+  document.getElementById('dmoves').innerHTML=lm.map(r=>`<div class="mitem"><span class="mlv">${r.lv||'—'}</span><span class="mnm">${r.name.replace(/-/g,' ')}</span></div>`).join('');
+}
+
+async function doEvo(url,curId){
+  const chain=await fetch(url).then(r=>r.json());
+  const cont=document.getElementById('devo'); cont.innerHTML='';
+  const stg=[];
+  function parse(n,tr=null){const id=+n.species.url.split('/').filter(Boolean).pop();stg.push({name:n.species.name,id,tr});n.evolves_to.forEach(nx=>{const d=nx.evolution_details[0];const t=d?.min_level?'Lv.'+d.min_level:d?.item?.name?d.item.name.replace(/-/g,' '):d?.trigger?.name||'?';parse(nx,t);});}
+  parse(chain.chain);
+  if(stg.length<=1){cont.innerHTML='<p style="color:#bbb;text-align:center;font-size:14px;font-weight:700;padding:20px">This Pokémon does not evolve.</p>';return;}
+  stg.forEach((s,i)=>{
+    if(i>0){const a=document.createElement('div');a.className='evo-arr';a.innerHTML=`<span class="evo-arrow">→</span><span class="evo-lv">${s.tr}</span>`;cont.appendChild(a);}
+    const n=document.createElement('div');n.className='evo-n'+(s.id===curId?' cur':'');
+    n.innerHTML=`<img class="evo-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${s.id}.png" alt="${s.name}"><div class="evo-nm">${s.name}</div><div style="font-size:10px;color:#aaa">#${String(s.id).padStart(3,'0')}</div>`;
+    n.onclick=()=>{closeDet();setTimeout(()=>openDet(s.id),300);};cont.appendChild(n);
+  });
+}
+
+function showT(t){
+  const ts=['about','stats','evo','moves'];
+  document.querySelectorAll('.tab-b').forEach((b,i)=>b.classList.toggle('on',ts[i]===t));
+  document.querySelectorAll('.tab-p').forEach(p=>p.classList.remove('on'));
+  document.getElementById('tp-'+t).classList.add('on');
+}
+function closeDet(){document.getElementById('det-ov').classList.remove('open');document.body.style.overflow='';}
+document.getElementById('det-ov').addEventListener('click',e=>{if(e.target===document.getElementById('det-ov'))closeDet();});
+
+// ===== AI =====
+function openAI(){
+  document.getElementById('ai-ov').classList.add('open');
+  document.body.style.overflow='hidden';
+  const gs=document.getElementById('gsel');
+  const lbl=gs.options[gs.selectedIndex]?.text.replace(/^[^a-zA-Z]*/,'').trim()||'';
+  const as=document.getElementById('ai-gs');
+  for(let o of as.options){if(o.textContent.replace(/^[^a-zA-Z]*/,'').trim()===lbl){as.value=o.value;break;}}
+}
+function closeAI(){document.getElementById('ai-ov').classList.remove('open');document.body.style.overflow='';}
+function qask(btn){document.getElementById('ai-ta').value=btn.textContent.replace(/[^\w\s?'\/!]/g,'').trim();sendAI();}
+
+async function sendAI(){
+  const inp=document.getElementById('ai-ta');
+  const msg=inp.value.trim();if(!msg)return;
+  inp.value='';
+  const game=document.getElementById('ai-gs').value;
+  addBubble('u',msg);
+  aiHist.push({role:'user',content:msg});
+  const ty=addTyping();
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:`You are a friendly, enthusiastic Pokémon guide for kids and families. The player is playing: ${game}. Help with: walkthroughs, item locations, Pokémon locations, evolutions, gym tips, HMs/TMs, and strategies specific to ${game}. Be fun, use some emojis, keep answers clear.`,messages:aiHist.slice(-12)})});
+    const d=await res.json();
+    const reply=d.content?.map(c=>c.text||'').join('')||"I'm having trouble, try again!";
+    ty.remove();addBubble('b',reply);aiHist.push({role:'assistant',content:reply});
+  }catch(e){ty.remove();addBubble('b','⚠️ No connection — check your internet!');}
+}
+function addBubble(role,txt){const c=document.getElementById('ai-msgs');const d=document.createElement('div');d.className='bubble '+role;d.textContent=txt;c.appendChild(d);c.scrollTop=c.scrollHeight;return d;}
+function addTyping(){const c=document.getElementById('ai-msgs');const d=document.createElement('div');d.className='typing-bub';d.innerHTML='<div class="tdot"></div><div class="tdot"></div><div class="tdot"></div>';c.appendChild(d);c.scrollTop=c.scrollHeight;return d;}
+
+// ===== CAM =====
+let camB64=null;
+function openCam(){document.getElementById('cam-ov').classList.add('open');document.body.style.overflow='hidden';rstCam();}
+function closeCam(){document.getElementById('cam-ov').classList.remove('open');document.body.style.overflow='';}
+function rstCam(){camB64=null;identId=null;document.getElementById('cam-prev').style.display='none';document.getElementById('cam-ph').style.display='block';document.getElementById('cam-res').style.display='none';document.getElementById('cam-idbtn').disabled=true;document.getElementById('cam-idbtn').textContent='🔍 Identify!';}
+function onCamFile(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{camB64=ev.target.result;const p=document.getElementById('cam-prev');p.src=camB64;p.style.display='block';document.getElementById('cam-ph').style.display='none';document.getElementById('cam-res').style.display='none';document.getElementById('cam-idbtn').disabled=false;};r.readAsDataURL(f);}
+async function runId(){
+  if(!camB64)return;
+  const btn=document.getElementById('cam-idbtn');btn.textContent='⏳ Thinking…';btn.disabled=true;
+  try{
+    const b64=camB64.split(',')[1],mt=camB64.split(';')[0].split(':')[1];
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:400,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:mt,data:b64}},{type:'text',text:'Identify the Pokémon in this image. Reply ONLY with valid JSON: {"name":"bulbasaur","id":1,"confidence":"high","note":"brief note"}. Official lowercase name with hyphens. If not a Pokémon use id:0.'}]}]})});
+    const d=await res.json();
+    const txt=d.content?.map(c=>c.text||'').join('').replace(/```json|```/g,'').trim()||'{}';
+    const result=JSON.parse(txt);
+    document.getElementById('cam-res').style.display='block';
+    if(result.id>0){document.getElementById('cam-rn').textContent=result.name.replace(/-/g,' ');document.getElementById('cam-rp').textContent=`Confidence: ${result.confidence} · ${result.note||''}`;identId=result.id;}
+    else{document.getElementById('cam-rn').textContent='Unknown Pokémon';document.getElementById('cam-rp').textContent=result.note||'Could not identify a Pokémon here.';identId=null;}
+  }catch(e){document.getElementById('cam-res').style.display='block';document.getElementById('cam-rn').textContent='Error';document.getElementById('cam-rp').textContent='Check your internet connection.';}
+  btn.textContent='🔍 Identify!';btn.disabled=false;
+}
+function gotoId(){if(!identId)return;closeCam();setTimeout(()=>openDet(identId),300);}
+
+// ===== UTILS =====
+function debounce(fn,d){let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),d);};}
+</script>
+</body>
+</html>
