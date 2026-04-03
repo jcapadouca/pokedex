@@ -8,407 +8,255 @@
 <meta name="apple-mobile-web-app-title" content="Pokédex">
 <meta name="theme-color" content="#E3350D">
 <title>Pokédex</title>
+<!-- iOS home screen icon generated via canvas at runtime -->
+<link id="apple-touch-icon" rel="apple-touch-icon" href="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root {
-  --red:#E3350D; --red2:#FF5733; --red-dark:#B02808;
-  --yellow:#FFD700; --yellow2:#FFF9C4;
-  --blue:#1565C0; --blue-light:#42A5F5;
-  --white:#FFFFFF; --bg:#F0F2F5;
-  --text:#212121; --soft:#757575;
-  --shadow: 0 4px 20px rgba(0,0,0,0.1);
-  --shadow-lg: 0 8px 30px rgba(0,0,0,0.18);
+:root{
+  --red:#E3350D;--red2:#FF5733;--rd:#B02808;
+  --yellow:#FFD700;--blue:#1565C0;
+  --text:#212121;--soft:#757575;
+  --shadow:0 4px 20px rgba(0,0,0,.1);--shadowlg:0 8px 30px rgba(0,0,0,.18);
+  --tc-normal:#A8A878;--tc-fire:#F08030;--tc-water:#6890F0;--tc-electric:#F8D030;
+  --tc-grass:#78C850;--tc-ice:#98D8D8;--tc-fighting:#C03028;--tc-poison:#A040A0;
+  --tc-ground:#E0C068;--tc-flying:#A890F0;--tc-psychic:#F85888;--tc-bug:#A8B820;
+  --tc-rock:#B8A038;--tc-ghost:#705898;--tc-dragon:#7038F8;--tc-dark:#705848;
+  --tc-steel:#B8B8D0;--tc-fairy:#EE99AC;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
-body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100dvh;overflow-x:hidden;}
+body{font-family:'Nunito',sans-serif;background:#F0F2F5;color:var(--text);min-height:100dvh;overflow-x:hidden;}
 
-/* ======== POKÉDEX SHELL ======== */
-.shell{
-  background:linear-gradient(170deg,#E3350D 0%,#B02808 55%,#8B1E06 100%);
-  min-height:100dvh; display:flex; flex-direction:column;
-  position:relative; overflow:hidden;
-}
-/* decorative pokeball shadow */
-.shell::before{
-  content:''; position:absolute;
-  width:340px; height:340px; border-radius:50%;
-  border:60px solid rgba(255,255,255,0.05);
-  top:-100px; right:-100px; pointer-events:none;
-}
-.shell::after{
-  content:''; position:absolute;
-  width:200px; height:200px; border-radius:50%;
-  border:35px solid rgba(0,0,0,0.07);
-  bottom:80px; left:-60px; pointer-events:none;
-}
+.shell{background:linear-gradient(170deg,#E3350D 0%,#B02808 55%,#8B1E06 100%);min-height:100dvh;display:flex;flex-direction:column;position:relative;overflow:hidden;}
+.shell::before{content:'';position:absolute;width:340px;height:340px;border-radius:50%;border:60px solid rgba(255,255,255,.05);top:-100px;right:-100px;pointer-events:none;}
+.shell::after{content:'';position:absolute;width:200px;height:200px;border-radius:50%;border:35px solid rgba(0,0,0,.07);bottom:80px;left:-60px;pointer-events:none;}
 
-/* ======== TOP CHROME ======== */
-.top-chrome{padding:14px 16px 0; position:relative; z-index:10; flex-shrink:0;}
-
-/* Row 1: logo + eye + cam */
-.chrome-row1{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
-
-.dex-eye{
-  width:52px; height:52px; border-radius:50%; flex-shrink:0;
-  background:radial-gradient(circle at 35% 35%, #90CAF9 0%, #1565C0 60%, #0D47A1 100%);
-  border:4px solid white;
-  box-shadow:0 0 0 3px rgba(0,0,0,0.15), 0 4px 14px rgba(21,101,192,0.6), inset 0 2px 5px rgba(0,0,0,0.3);
-  cursor:pointer; transition:transform 0.2s; position:relative;
-}
-.dex-eye::after{content:'';position:absolute;top:9px;left:11px;width:12px;height:9px;border-radius:50%;background:rgba(255,255,255,0.55);transform:rotate(-30deg);}
-.dex-eye:active{transform:scale(0.92);}
-
-.indicator-dots{display:flex;gap:5px;flex-shrink:0;}
-.idot{width:13px;height:13px;border-radius:50%;border:2px solid rgba(0,0,0,0.12);}
-.idot-r{background:#FF5252;} .idot-y{background:#FFD740;} .idot-g{background:#69F0AE;}
-
-.logo{
-  font-family:'Fredoka One',cursive; font-size:27px; color:white; flex:1;
-  text-shadow:2px 3px 0 rgba(0,0,0,0.2), 0 0 30px rgba(255,255,255,0.15);
-  letter-spacing:1px;
-}
+/* TOP CHROME */
+.top-chrome{padding:14px 16px 0;position:relative;z-index:10;flex-shrink:0;}
+.crow1{display:flex;align-items:center;gap:10px;margin-bottom:13px;}
+.dex-eye{width:52px;height:52px;border-radius:50%;flex-shrink:0;background:radial-gradient(circle at 35% 35%,#90CAF9 0%,#1565C0 60%,#0D47A1 100%);border:4px solid white;box-shadow:0 0 0 3px rgba(0,0,0,.15),0 4px 14px rgba(21,101,192,.6),inset 0 2px 5px rgba(0,0,0,.3);cursor:pointer;transition:transform .2s;position:relative;}
+.dex-eye::after{content:'';position:absolute;top:9px;left:11px;width:12px;height:9px;border-radius:50%;background:rgba(255,255,255,.55);transform:rotate(-30deg);}
+.dex-eye:active{transform:scale(.92);}
+.idots{display:flex;gap:5px;flex-shrink:0;}
+.idot{width:13px;height:13px;border-radius:50%;border:2px solid rgba(0,0,0,.12);}
+.idot-r{background:#FF5252;}.idot-y{background:#FFD740;}.idot-g{background:#69F0AE;}
+.logo{font-family:'Fredoka One',cursive;font-size:27px;color:white;flex:1;text-shadow:2px 3px 0 rgba(0,0,0,.2);letter-spacing:1px;}
 .logo span{color:var(--yellow);}
 
-.cam-icon-btn{
-  width:42px; height:42px; border-radius:50%; border:none;
-  background:var(--yellow); display:flex; align-items:center; justify-content:center;
-  cursor:pointer; flex-shrink:0; box-shadow:0 3px 10px rgba(0,0,0,0.25);
-  transition:transform 0.15s;
-}
-.cam-icon-btn:active{transform:scale(0.9);}
-.cam-icon-btn svg{color:#333;}
 
-/* Search */
-.search-bar{
-  background:white; border-radius:28px; padding:9px 16px;
-  display:flex; align-items:center; gap:9px;
-  box-shadow:0 3px 12px rgba(0,0,0,0.18); margin-bottom:12px;
-}
-.search-bar svg{color:#ccc; flex-shrink:0;}
-.search-bar input{flex:1;border:none;outline:none;font-family:'Nunito',sans-serif;font-size:16px;font-weight:700;color:var(--text);background:transparent;}
-.search-bar input::placeholder{color:#ccc;font-weight:600;}
-.search-clear{background:none;border:none;color:#ccc;cursor:pointer;font-size:16px;line-height:1;display:none;padding:0;}
+.srch-bar{background:white;border-radius:28px;padding:9px 16px;display:flex;align-items:center;gap:9px;box-shadow:0 3px 12px rgba(0,0,0,.18);margin-bottom:11px;}
+.srch-bar svg{color:#ccc;flex-shrink:0;}
+.srch-bar input{flex:1;border:none;outline:none;font-family:'Nunito',sans-serif;font-size:16px;font-weight:700;color:var(--text);background:transparent;}
+.srch-bar input::placeholder{color:#ccc;font-weight:600;}
+.srch-clr{background:none;border:none;color:#ccc;cursor:pointer;font-size:16px;line-height:1;display:none;padding:0;}
 
-/* Game row */
-.game-row{display:flex;align-items:center;gap:8px;margin-bottom:12px;}
-.game-row label{color:rgba(255,255,255,0.75);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;white-space:nowrap;}
-.game-sel{
-  flex:1; background:rgba(255,255,255,0.15); border:2px solid rgba(255,255,255,0.3);
-  border-radius:14px; color:white; padding:7px 12px;
-  font-family:'Nunito',sans-serif; font-size:13px; font-weight:800;
-  outline:none; cursor:pointer; appearance:none; -webkit-appearance:none;
-}
-.game-sel option{background:#C0280A;color:white;}
+.game-row{display:flex;align-items:center;gap:8px;margin-bottom:11px;}
+.game-row label{color:rgba(255,255,255,.75);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;}
+.gsel{flex:1;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.3);border-radius:14px;color:white;padding:7px 12px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;outline:none;cursor:pointer;appearance:none;-webkit-appearance:none;}
+.gsel option,.gsel optgroup{background:#C0280A;color:white;}
+.ai-btn{background:white;border:none;border-radius:14px;color:var(--red);padding:8px 12px;font-family:'Fredoka One',cursive;font-size:14px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:4px;box-shadow:0 2px 8px rgba(0,0,0,.2);transition:transform .15s;}
+.ai-btn:active{transform:scale(.95);}
+.tm-btn{background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.3);border-radius:14px;color:white;padding:8px 12px;font-family:'Fredoka One',cursive;font-size:14px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:4px;transition:transform .15s;}
+.tm-btn:active{transform:scale(.95);}
 
-.ai-open-btn{
-  background:white; border:none; border-radius:14px; color:var(--red);
-  padding:8px 13px; font-family:'Fredoka One',cursive; font-size:14px;
-  cursor:pointer; white-space:nowrap; display:flex; align-items:center; gap:4px;
-  box-shadow:0 2px 8px rgba(0,0,0,0.2); transition:transform 0.15s;
-}
-.ai-open-btn:active{transform:scale(0.95);}
-
-/* Gen pills */
 .gen-pills{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:12px;}
 .gen-pills::-webkit-scrollbar{display:none;}
-.gen-pill{
-  padding:6px 14px; border-radius:20px; border:2px solid rgba(255,255,255,0.3);
-  font-family:'Fredoka One',cursive; font-size:13px;
-  color:rgba(255,255,255,0.75); background:rgba(255,255,255,0.1);
-  cursor:pointer; white-space:nowrap; transition:all 0.2s; flex-shrink:0;
-}
-.gen-pill.active{background:var(--yellow);color:#333;border-color:var(--yellow);box-shadow:0 2px 12px rgba(255,215,0,0.45);}
+.gpill{padding:6px 14px;border-radius:20px;border:2px solid rgba(255,255,255,.3);font-family:'Fredoka One',cursive;font-size:13px;color:rgba(255,255,255,.75);background:rgba(255,255,255,.1);cursor:pointer;white-space:nowrap;transition:all .2s;flex-shrink:0;}
+.gpill.on{background:var(--yellow);color:#333;border-color:var(--yellow);box-shadow:0 2px 12px rgba(255,215,0,.45);}
 
-/* ======== SCREEN ======== */
-.screen{
-  background:#E8EDF0;
-  border-radius:22px 22px 0 0;
-  flex:1; min-height:0; overflow-y:auto; overflow-x:hidden;
-  scrollbar-width:none; position:relative;
-  box-shadow:inset 0 3px 8px rgba(0,0,0,0.1);
-  padding-bottom:env(safe-area-inset-bottom,16px);
-}
+/* SCREEN */
+.screen{background:#E8EDF0;border-radius:22px 22px 0 0;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;box-shadow:inset 0 3px 8px rgba(0,0,0,.1);padding-bottom:env(safe-area-inset-bottom,16px);}
 .screen::-webkit-scrollbar{display:none;}
-
 .screen-inner{background:linear-gradient(160deg,#EBF5EB 0%,#EAF0FB 100%);min-height:100%;}
+.count-bar{display:flex;align-items:center;justify-content:space-between;padding:13px 16px 6px;}
+.cnt-lbl{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#999;}
+.cnt-num{font-family:'Fredoka One',cursive;font-size:16px;color:var(--red);}
 
-.count-bar{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:14px 16px 6px;
-}
-.count-lbl{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;color:#999;}
-.count-num{font-family:'Fredoka One',cursive;font-size:16px;color:var(--red);}
+/* GRID */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px;padding:6px 14px 4px;}
+.gen-divider{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:6px 0 2px;}
+.gen-divider-lbl{font-family:'Fredoka One',cursive;font-size:13px;color:#aaa;white-space:nowrap;}
+.gen-divider-line{flex:1;height:1px;background:#E0E0E0;}
+.more-btn{display:block;margin:10px auto 20px;background:var(--red);color:white;border:none;border-radius:22px;padding:13px 32px;font-family:'Fredoka One',cursive;font-size:17px;cursor:pointer;box-shadow:0 4px 16px rgba(227,53,13,.35);transition:transform .15s;}
+.more-btn:active{transform:scale(.97);}
 
-/* ======== GRID ======== */
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px;padding:6px 14px 20px;}
-
-/* ======== CARD ======== */
-.pcard{
-  background:white; border-radius:20px; overflow:hidden; cursor:pointer;
-  box-shadow:0 3px 10px rgba(0,0,0,0.07);
-  border:2px solid transparent;
-  transition:transform 0.2s,box-shadow 0.2s;
-  animation:popIn 0.35s ease both;
-}
-@keyframes popIn{from{transform:scale(0.82);opacity:0}to{transform:scale(1);opacity:1}}
-.pcard:active{transform:scale(0.95);}
-.pcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);}
-
-.card-top{
-  height:108px; position:relative; display:flex;
-  align-items:center; justify-content:center;
-  background:linear-gradient(135deg,#F3F4F6,#EDE9FE); overflow:hidden;
-}
-/* pokeball ring bg */
-.card-top::before{content:'';position:absolute;bottom:-28px;right:-28px;width:86px;height:86px;border-radius:50%;border:16px solid rgba(255,255,255,0.28);}
-.card-top::after{content:'';position:absolute;bottom:-12px;right:-12px;width:42px;height:42px;border-radius:50%;border:2px solid rgba(255,255,255,0.35);background:rgba(255,255,255,0.1);}
-
-.card-num{position:absolute;top:7px;left:10px;font-family:'Fredoka One',cursive;font-size:11px;color:rgba(0,0,0,0.18);}
-.card-img{
-  width:80px;height:80px;object-fit:contain;position:relative;z-index:1;
-  filter:drop-shadow(0 4px 8px rgba(0,0,0,0.14));
-  transition:transform 0.3s; image-rendering:auto;
-}
-.pcard:hover .card-img{transform:translateY(-5px) scale(1.07);}
-
-.card-bot{padding:8px 10px 11px;background:white;}
-.card-name{font-family:'Fredoka One',cursive;font-size:14px;color:var(--text);text-transform:capitalize;margin-bottom:5px;line-height:1.2;}
-.type-row{display:flex;gap:4px;flex-wrap:wrap;}
-.tpill{font-family:'Nunito',sans-serif;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:0.4px;padding:2px 8px;border-radius:10px;color:white;}
-
-/* Skeletons */
+/* CARD */
+.pcard{background:white;border-radius:20px;overflow:hidden;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.07);border:2px solid transparent;transition:transform .2s,box-shadow .2s;animation:popIn .35s ease both;}
+@keyframes popIn{from{transform:scale(.82);opacity:0}to{transform:scale(1);opacity:1}}
+.pcard:active{transform:scale(.95);}
+.pcard:hover{transform:translateY(-3px);box-shadow:var(--shadowlg);}
+.ctop{height:108px;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#F3F4F6,#EDE9FE);overflow:hidden;}
+.ctop::before{content:'';position:absolute;bottom:-28px;right:-28px;width:86px;height:86px;border-radius:50%;border:16px solid rgba(255,255,255,.28);}
+.ctop::after{content:'';position:absolute;bottom:-12px;right:-12px;width:42px;height:42px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);}
+.cnum{position:absolute;top:7px;left:10px;font-family:'Fredoka One',cursive;font-size:11px;color:rgba(0,0,0,.18);}
+.cimg{width:80px;height:80px;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.14));transition:transform .3s;image-rendering:auto;}
+.pcard:hover .cimg{transform:translateY(-5px) scale(1.07);}
+.cbot{padding:8px 10px 11px;background:white;}
+.cnm{font-family:'Fredoka One',cursive;font-size:14px;color:var(--text);text-transform:capitalize;margin-bottom:5px;line-height:1.2;}
+.trow{display:flex;gap:4px;flex-wrap:wrap;}
+.tpill{font-family:'Nunito',sans-serif;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;padding:2px 8px;border-radius:10px;color:white;}
 .skel{background:white;border-radius:20px;overflow:hidden;}
-.skel-top{height:108px;background:linear-gradient(90deg,#f0f0f0 25%,#e8e8e8 50%,#f0f0f0 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;}
-.skel-bot{padding:8px 10px 11px;}
-.skel-line{height:13px;border-radius:7px;margin-bottom:5px;background:linear-gradient(90deg,#f0f0f0 25%,#e8e8e8 50%,#f0f0f0 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;}
-.skel-line.s{width:55%;}
+.sk-top{height:108px;background:linear-gradient(90deg,#f0f0f0 25%,#e8e8e8 50%,#f0f0f0 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;}
+.sk-bot{padding:8px 10px 11px;}
+.sk-line{height:13px;border-radius:7px;margin-bottom:5px;background:linear-gradient(90deg,#f0f0f0 25%,#e8e8e8 50%,#f0f0f0 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;}
+.sk-line.s{width:55%;}
 @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.empty-st{text-align:center;padding:50px 20px;grid-column:1/-1;}
+.empty-st .ei{font-size:50px;margin-bottom:12px;}
+.empty-st h3{font-family:'Fredoka One',cursive;font-size:20px;color:#aaa;margin-bottom:6px;}
+.empty-st p{font-size:14px;color:#ccc;font-weight:700;}
 
-.more-btn{
-  display:block;margin:0 auto 24px;
-  background:var(--red);color:white;border:none;
-  border-radius:22px;padding:13px 34px;
-  font-family:'Fredoka One',cursive;font-size:17px;
-  cursor:pointer;box-shadow:0 4px 16px rgba(227,53,13,0.35);
-  transition:transform 0.15s;
-}
-.more-btn:active{transform:scale(0.97);}
-
-.empty-state{text-align:center;padding:50px 20px;grid-column:1/-1;}
-.empty-state .ei{font-size:50px;margin-bottom:12px;}
-.empty-state h3{font-family:'Fredoka One',cursive;font-size:20px;color:#aaa;margin-bottom:6px;}
-.empty-state p{font-size:14px;color:#ccc;font-weight:700;}
-
-/* ======== DETAIL SHEET ======== */
-.overlay{
-  position:fixed;inset:0;z-index:200;
-  background:rgba(0,0,0,0.45);backdrop-filter:blur(6px);
-  display:flex;align-items:flex-end;justify-content:center;
-  opacity:0;pointer-events:none;transition:opacity 0.3s;
-}
-.overlay.open{opacity:1;pointer-events:all;}
-
-.sheet{
-  background:white;border-radius:26px 26px 0 0;
-  width:100%;max-height:93dvh;overflow-y:auto;overflow-x:hidden;
-  scrollbar-width:none;
-  transform:translateY(100%);
-  transition:transform 0.42s cubic-bezier(0.34,1.1,0.64,1);
-  padding-bottom:env(safe-area-inset-bottom,16px);
-}
+/* OVERLAY BASE */
+.ov{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;}
+.ov.open{opacity:1;pointer-events:all;}
+.sheet{background:white;border-radius:26px 26px 0 0;width:100%;max-height:93dvh;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;transform:translateY(100%);transition:transform .42s cubic-bezier(.34,1.1,.64,1);padding-bottom:env(safe-area-inset-bottom,16px);}
 .sheet::-webkit-scrollbar{display:none;}
-.overlay.open .sheet{transform:translateY(0);}
+.ov.open .sheet{transform:translateY(0);}
 
-/* hero */
-.d-hero{
-  position:relative;padding:22px 20px 0;
-  min-height:190px;overflow:hidden;
-}
-.d-hero-bg{position:absolute;inset:0;opacity:0.3;}
-.d-hero-ring{
-  position:absolute;bottom:-45px;right:-45px;
-  width:190px;height:190px;border-radius:50%;
-  border:38px solid rgba(255,255,255,0.2);
-}
-.d-close{
-  position:absolute;top:16px;right:16px;z-index:5;
-  background:rgba(0,0,0,0.07);border:none;border-radius:50%;
-  width:36px;height:36px;display:flex;align-items:center;justify-content:center;
-  cursor:pointer;font-size:18px;color:rgba(0,0,0,0.4);transition:background 0.2s;
-}
-.d-close:hover{background:rgba(0,0,0,0.13);}
-.d-num{font-family:'Fredoka One',cursive;font-size:12px;color:rgba(0,0,0,0.28);margin-bottom:2px;position:relative;z-index:2;}
+/* DETAIL SHEET */
+.d-hero{position:relative;padding:22px 20px 0;min-height:188px;overflow:hidden;}
+.d-hero-bg{position:absolute;inset:0;opacity:.28;}
+.d-hero-ring{position:absolute;bottom:-45px;right:-45px;width:190px;height:190px;border-radius:50%;border:38px solid rgba(255,255,255,.2);}
+.d-close{position:absolute;top:16px;right:16px;z-index:5;background:rgba(0,0,0,.07);border:none;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:rgba(0,0,0,.4);}
+.d-num{font-family:'Fredoka One',cursive;font-size:12px;color:rgba(0,0,0,.28);margin-bottom:2px;position:relative;z-index:2;}
 .d-name{font-family:'Fredoka One',cursive;font-size:32px;color:#1a1a1a;text-transform:capitalize;margin-bottom:8px;position:relative;z-index:2;line-height:1;}
 .d-types{display:flex;gap:7px;position:relative;z-index:2;margin-bottom:14px;}
-.d-tpill{font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;text-transform:uppercase;padding:4px 14px;border-radius:14px;color:white;letter-spacing:0.5px;}
+.d-tpill{font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;text-transform:uppercase;padding:4px 14px;border-radius:14px;color:white;letter-spacing:.5px;}
 .d-img-wrap{position:relative;z-index:2;text-align:center;}
-.d-img{width:168px;height:168px;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,0.18));animation:float 3s ease-in-out infinite;image-rendering:auto;}
+.d-img{width:165px;height:165px;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.18));animation:float 3s ease-in-out infinite;}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 
-/* tabs */
-.tab-bar{display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid #F0F0F0;padding:0 20px;gap:0;}
+.tab-bar{display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid #F0F0F0;padding:0 20px;}
 .tab-bar::-webkit-scrollbar{display:none;}
-.tab-b{padding:13px 17px;border:none;background:none;font-family:'Fredoka One',cursive;font-size:14px;color:#bbb;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-2px;letter-spacing:0.5px;transition:all 0.2s;}
-.tab-b.on{color:var(--red);border-bottom-color:var(--red);}
-
-.tab-p{display:none;padding:18px 20px;}
-.tab-p.on{display:block;}
+.tb{padding:13px 16px;border:none;background:none;font-family:'Fredoka One',cursive;font-size:14px;color:#bbb;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-2px;letter-spacing:.5px;transition:all .2s;}
+.tb.on{color:var(--red);border-bottom-color:var(--red);}
+.tp{display:none;padding:18px 20px;}
+.tp.on{display:block;}
 
 /* about */
-.desc-box{font-size:15px;line-height:1.65;color:#555;background:#F9F9F9;border-radius:16px;padding:14px 16px;margin-bottom:16px;font-weight:600;border:1px solid #F0F0F0;}
-.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.desc-b{font-size:15px;line-height:1.65;color:#555;background:#F9F9F9;border-radius:16px;padding:14px 16px;margin-bottom:16px;font-weight:600;border:1px solid #F0F0F0;}
+.ig{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
 .ibox{background:#F9F9F9;border-radius:14px;padding:12px;border:1px solid #F0F0F0;}
-.ibox-lbl{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;color:#bbb;margin-bottom:3px;}
+.ibox-lbl{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#bbb;margin-bottom:3px;}
 .ibox-val{font-family:'Fredoka One',cursive;font-size:16px;color:var(--text);}
-.sec{font-family:'Fredoka One',cursive;font-size:15px;color:#333;margin:14px 0 8px;display:flex;align-items:center;gap:5px;}
+.sec-h{font-family:'Fredoka One',cursive;font-size:15px;color:#333;margin:14px 0 8px;display:flex;align-items:center;gap:5px;}
 .eff-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px;}
 .eff-t{display:flex;align-items:center;gap:4px;padding:4px 10px;border-radius:12px;font-size:11px;font-weight:800;}
-.eff-t.w{background:#FFEBEE;color:#C62828;}
-.eff-t.r{background:#E8F5E9;color:#1B5E20;}
-.eff-t.i{background:#F5F5F5;color:#9E9E9E;}
+.eff-t.w{background:#FFEBEE;color:#C62828;}.eff-t.r{background:#E8F5E9;color:#1B5E20;}.eff-t.i{background:#F5F5F5;color:#9E9E9E;}
 .hr{height:1px;background:#F0F0F0;margin:12px 0;}
 
 /* stats */
+.stats-note{background:#FFF8E1;border:1px solid #FFE082;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:12px;font-weight:700;color:#F57F17;line-height:1.4;}
 .sb{margin-bottom:10px;}
 .sh{display:flex;justify-content:space-between;margin-bottom:4px;}
-.sn{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;color:#aaa;}
+.sn{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#aaa;}
 .sv{font-family:'Fredoka One',cursive;font-size:15px;color:var(--text);}
 .st{height:8px;background:#F0F0F0;border-radius:4px;overflow:hidden;}
-.sf{height:100%;border-radius:4px;transition:width 0.9s cubic-bezier(0.34,1.56,0.64,1);}
+.sf{height:100%;border-radius:4px;transition:width .9s cubic-bezier(.34,1.56,.64,1);}
 
 /* evo */
 .evo-chain{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:8px;padding:8px 0;}
-.evo-n{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;padding:10px;border-radius:16px;background:#F9F9F9;border:2px solid #F0F0F0;transition:all 0.2s;min-width:78px;}
-.evo-n:hover,.evo-n.cur{background:#FFFDE7;border-color:var(--yellow);box-shadow:0 2px 10px rgba(255,215,0,0.3);}
-.evo-sprite{width:64px;height:64px;object-fit:contain;image-rendering:auto;}
+.evo-n{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;padding:10px;border-radius:16px;background:#F9F9F9;border:2px solid #F0F0F0;transition:all .2s;min-width:78px;}
+.evo-n:hover,.evo-n.cur{background:#FFFDE7;border-color:var(--yellow);box-shadow:0 2px 10px rgba(255,215,0,.3);}
+.evo-sprite{width:64px;height:64px;object-fit:contain;}
 .evo-nm{font-family:'Fredoka One',cursive;font-size:12px;color:var(--text);text-transform:capitalize;}
 .evo-arr{display:flex;flex-direction:column;align-items:center;gap:1px;}
 .evo-arrow{font-size:20px;color:#DDD;}
 .evo-lv{font-size:10px;font-weight:800;color:var(--red);}
 
 /* moves */
-.mgame{font-size:11px;font-weight:800;color:#aaa;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;display:flex;align-items:center;gap:5px;}
+.mgame{font-size:11px;font-weight:800;color:#aaa;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;}
 .mgame span{color:var(--red);}
-.mitem{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;margin-bottom:5px;background:#F9F9F9;border:1px solid #F0F0F0;}
-.mlv{font-family:'Fredoka One',cursive;font-size:14px;color:var(--red);min-width:30px;text-align:center;}
+.mitem{border-radius:14px;margin-bottom:7px;background:#F9F9F9;border:1px solid #F0F0F0;overflow:hidden;cursor:pointer;transition:background .15s;}
+.mitem:hover{background:#F0F0F0;}
+.mitem-head{display:flex;align-items:center;gap:10px;padding:10px 12px;}
+.mlv{font-family:'Fredoka One',cursive;font-size:14px;color:var(--red);min-width:32px;text-align:center;}
 .mnm{font-size:14px;font-weight:800;color:var(--text);text-transform:capitalize;flex:1;}
+.m-tpill{font-family:'Nunito',sans-serif;font-size:9px;font-weight:800;text-transform:uppercase;padding:2px 8px;border-radius:8px;color:white;letter-spacing:.3px;}
+.m-power{font-family:'Fredoka One',cursive;font-size:13px;color:#888;min-width:35px;text-align:right;}
+.mitem-body{display:none;padding:0 12px 12px;border-top:1px solid #E8E8E8;}
+.mitem.open .mitem-body{display:block;}
+.mitem-body-inner{padding-top:10px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px;}
+.mstat-box{background:white;border-radius:10px;padding:8px;text-align:center;border:1px solid #F0F0F0;}
+.mstat-lbl{font-size:9px;font-weight:800;text-transform:uppercase;color:#bbb;letter-spacing:.5px;margin-bottom:2px;}
+.mstat-val{font-family:'Fredoka One',cursive;font-size:15px;color:var(--text);}
+.m-desc{font-size:13px;color:#666;line-height:1.5;font-weight:600;}
 .no-mv{text-align:center;padding:22px;color:#bbb;font-size:14px;font-weight:700;}
 
-/* ======== AI MODAL ======== */
-.ai-overlay{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,0.55);backdrop-filter:blur(8px);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s;}
-.ai-overlay.open{opacity:1;pointer-events:all;}
-.ai-sheet{background:#FFFDE7;border-radius:26px 26px 0 0;width:100%;height:88dvh;display:flex;flex-direction:column;transform:translateY(100%);transition:transform 0.42s cubic-bezier(0.34,1.1,0.64,1);overflow:hidden;border-top:4px solid var(--yellow);}
-.ai-overlay.open .ai-sheet{transform:translateY(0);}
-.ai-hdr{background:linear-gradient(135deg,#FFD700,#FFAB00);padding:14px 18px;display:flex;align-items:center;gap:10px;}
-.ai-hdr-ico{font-size:28px;}
-.ai-hdr-txt h3{font-family:'Fredoka One',cursive;font-size:18px;color:white;text-shadow:0 1px 3px rgba(0,0,0,0.2);}
-.ai-hdr-txt p{font-size:11px;font-weight:800;color:rgba(255,255,255,0.8);text-transform:uppercase;letter-spacing:0.5px;}
-.ai-hclose{margin-left:auto;background:rgba(255,255,255,0.28);border:none;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:white;}
-.ai-gbar{background:#FFF8E1;padding:8px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(0,0,0,0.05);}
-.ai-gbar label{font-size:11px;font-weight:800;color:#aaa;text-transform:uppercase;white-space:nowrap;}
-.ai-gsel{flex:1;background:white;border:2px solid var(--yellow);border-radius:12px;padding:6px 10px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;color:#333;outline:none;cursor:pointer;appearance:none;}
-.ai-gsel option{background:white;}
-.ai-quick{padding:8px 12px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;background:#FFF8E1;border-bottom:1px solid rgba(0,0,0,0.04);}
-.ai-quick::-webkit-scrollbar{display:none;}
-.ai-qchip{padding:6px 12px;border-radius:16px;font-size:12px;font-weight:800;background:white;border:2px solid var(--yellow);color:#FF8F00;cursor:pointer;white-space:nowrap;}
-.ai-qchip:active{background:#FFF8E1;}
-.ai-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;scrollbar-width:none;background:#FFFDE7;}
-.ai-msgs::-webkit-scrollbar{display:none;}
-.bubble{max-width:88%;padding:12px 16px;border-radius:20px;font-size:14px;line-height:1.55;font-weight:600;}
-.bubble.u{background:linear-gradient(135deg,var(--red),#FF5733);color:white;align-self:flex-end;border-bottom-right-radius:5px;box-shadow:0 3px 10px rgba(227,53,13,0.28);}
-.bubble.b{background:white;color:#333;align-self:flex-start;border-bottom-left-radius:5px;box-shadow:0 2px 8px rgba(0,0,0,0.07);border:1px solid #F0F0F0;}
-.typing-bub{background:white;border-radius:20px;border-bottom-left-radius:5px;padding:14px 18px;align-self:flex-start;display:flex;gap:5px;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,0.07);}
-.tdot{width:8px;height:8px;border-radius:50%;background:#DDD;animation:dotB 1.2s infinite;}
-.tdot:nth-child(2){animation-delay:0.2s}.tdot:nth-child(3){animation-delay:0.4s}
-@keyframes dotB{0%,80%,100%{transform:scale(0.8);background:#DDD}40%{transform:scale(1.1);background:var(--yellow)}}
-.ai-inp-row{padding:12px 14px;background:white;border-top:2px solid #FFF8E1;display:flex;gap:8px;align-items:flex-end;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));}
-.ai-ta{flex:1;background:#F9F9F9;border:2px solid #EEE;border-radius:18px;padding:10px 14px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;color:#333;outline:none;resize:none;max-height:90px;min-height:42px;overflow-y:auto;line-height:1.4;transition:border-color 0.2s;}
-.ai-ta:focus{border-color:var(--yellow);}
-.ai-ta::placeholder{color:#ccc;}
-.ai-send{width:44px;height:44px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--red),var(--red2));display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;box-shadow:0 3px 10px rgba(227,53,13,0.35);transition:transform 0.15s;}
-.ai-send:active{transform:scale(0.9);}
-.ai-send svg{color:white;}
+/* TM SHEET */
+.tm-sheet-inner{padding:0;}
+.tm-hdr{background:linear-gradient(135deg,#1565C0,#1976D2);padding:20px 20px 16px;display:flex;align-items:center;gap:12px;}
+.tm-hdr-ico{font-size:30px;}
+.tm-hdr-txt h3{font-family:'Fredoka One',cursive;font-size:20px;color:white;}
+.tm-hdr-txt p{font-size:11px;font-weight:800;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.5px;}
+.tm-hdr-close{margin-left:auto;background:rgba(255,255,255,.2);border:none;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:white;}
+.tm-list{padding:14px;}
+.tm-item{border-radius:14px;margin-bottom:8px;background:#F9F9F9;border:1px solid #F0F0F0;overflow:hidden;cursor:pointer;}
+.tm-item-head{display:flex;align-items:center;gap:10px;padding:11px 14px;}
+.tm-num{font-family:'Fredoka One',cursive;font-size:13px;color:var(--blue);min-width:40px;}
+.tm-nm{font-size:14px;font-weight:800;color:var(--text);text-transform:capitalize;flex:1;}
+.tm-tpill{font-family:'Nunito',sans-serif;font-size:9px;font-weight:800;text-transform:uppercase;padding:2px 8px;border-radius:8px;color:white;}
+.tm-body{display:none;padding:0 14px 14px;border-top:1px solid #EEEEEE;}
+.tm-item.open .tm-body{display:block;}
+.tm-body-inner{padding-top:10px;}
+.tm-stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px;}
+.tm-stat-box{background:white;border-radius:10px;padding:8px;text-align:center;border:1px solid #F0F0F0;}
+.tm-stat-lbl{font-size:9px;font-weight:800;text-transform:uppercase;color:#bbb;margin-bottom:2px;}
+.tm-stat-val{font-family:'Fredoka One',cursive;font-size:15px;color:var(--text);}
+.tm-desc{font-size:13px;color:#666;line-height:1.5;font-weight:600;margin-bottom:10px;}
+.tm-where{background:#E3F2FD;border-radius:10px;padding:10px 12px;border:1px solid #BBDEFB;}
+.tm-where-lbl{font-size:10px;font-weight:800;text-transform:uppercase;color:#1565C0;letter-spacing:.5px;margin-bottom:4px;}
+.tm-where-txt{font-size:13px;color:#1565C0;font-weight:700;line-height:1.5;}
+.tm-empty{text-align:center;padding:40px 20px;color:#bbb;}
+.tm-empty .ei{font-size:40px;margin-bottom:10px;}
+.tm-loading{text-align:center;padding:30px;color:#bbb;font-size:14px;font-weight:700;}
 
-/* ======== CAM MODAL ======== */
-.cam-ov{position:fixed;inset:0;z-index:400;background:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s;padding:22px;}
-.cam-ov.open{opacity:1;pointer-events:all;}
-.cam-close{position:absolute;top:20px;right:20px;background:rgba(255,255,255,0.1);border:none;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:20px;color:white;}
-.cam-ttl{font-family:'Fredoka One',cursive;font-size:22px;color:var(--yellow);text-align:center;margin-bottom:5px;}
-.cam-sub{color:rgba(255,255,255,0.45);font-size:13px;font-weight:700;text-align:center;margin-bottom:18px;}
-.cam-frame{width:100%;max-width:290px;aspect-ratio:1;border-radius:22px;background:#222;border:3px solid rgba(255,255,255,0.08);overflow:hidden;margin-bottom:14px;display:flex;align-items:center;justify-content:center;}
-#cam-ph{font-size:52px;opacity:0.2;}
-#cam-prev{width:100%;height:100%;object-fit:cover;display:none;}
-.cam-result{background:#1e1e1e;border-radius:18px;padding:14px;width:100%;max-width:290px;text-align:center;margin-bottom:14px;display:none;border:2px solid rgba(255,215,0,0.25);}
-.cam-result h3{font-family:'Fredoka One',cursive;font-size:22px;color:var(--yellow);margin-bottom:3px;text-transform:capitalize;}
-.cam-result p{color:rgba(255,255,255,0.4);font-size:12px;font-weight:700;}
-.cam-vbtn{margin-top:10px;background:var(--yellow);border:none;border-radius:12px;padding:8px 20px;font-family:'Fredoka One',cursive;font-size:15px;cursor:pointer;color:#333;transition:transform 0.15s;}
-.cam-vbtn:active{transform:scale(0.97);}
-.cam-btns{display:flex;gap:10px;width:100%;max-width:290px;}
-.cbtn-s{flex:1;padding:13px;border-radius:16px;border:2px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.07);color:white;font-family:'Fredoka One',cursive;font-size:15px;cursor:pointer;transition:transform 0.15s;}
-.cbtn-s:active{transform:scale(0.97);}
-.cbtn-p{flex:1;padding:13px;border-radius:16px;border:none;background:var(--yellow);color:#333;font-family:'Fredoka One',cursive;font-size:15px;cursor:pointer;transition:transform 0.15s;box-shadow:0 3px 12px rgba(255,215,0,0.4);}
-.cbtn-p:active{transform:scale(0.97);}
-.cbtn-p:disabled{opacity:0.4;}
-#cam-fin{display:none;}
-</style>
+</style>>
 </head>
 <body>
+
+<!-- ===== SHELL ===== -->
 <div class="shell">
-  <!-- BG decorative dots -->
-
-  <!-- ===== TOP CHROME ===== -->
   <div class="top-chrome">
-    <!-- Row 1 -->
-    <div class="chrome-row1">
-      <div class="dex-eye" onclick="openCam()"></div>
-      <div class="indicator-dots">
-        <div class="idot idot-r"></div>
-        <div class="idot idot-y"></div>
-        <div class="idot idot-g"></div>
-      </div>
+    <div class="crow1">
+      <div class="dex-eye"></div>
+      <div class="idots"><div class="idot idot-r"></div><div class="idot idot-y"></div><div class="idot idot-g"></div></div>
       <div class="logo">Poké<span>DEX</span></div>
-      <button class="cam-icon-btn" onclick="openCam()">
-        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-      </button>
-    </div>
 
-    <!-- Search -->
-    <div class="search-bar">
+    </div>
+    <div class="srch-bar">
       <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
       <input id="srch" type="text" placeholder="Search Pokémon name or #…">
-      <button class="search-clear" id="srch-clr" onclick="clrSearch()">✕</button>
+      <button class="srch-clr" id="srch-clr" onclick="clrS()">✕</button>
     </div>
-
-    <!-- Game row -->
     <div class="game-row">
-      <label>🎮 Game</label>
-      <select class="game-sel" id="gsel" onchange="onGame()">
-        <optgroup label="─── Game Boy ───">
+      <label>🎮</label>
+      <select class="gsel" id="gsel" onchange="onGame()">
+        <optgroup label="── Game Boy ──">
           <option value="red-blue">🔴 Red / Blue</option>
           <option value="yellow">⚡ Yellow</option>
           <option value="gold-silver">🌟 Gold / Silver</option>
           <option value="crystal">💎 Crystal</option>
         </optgroup>
-        <optgroup label="─── GBA ───">
+        <optgroup label="── GBA ──">
           <option value="ruby-sapphire">♦️ Ruby / Sapphire</option>
           <option value="emerald">💚 Emerald</option>
           <option value="firered-leafgreen">🔥 FireRed / LeafGreen</option>
         </optgroup>
-        <optgroup label="─── Nintendo DS ───">
+        <optgroup label="── Nintendo DS ──">
           <option value="diamond-pearl">💠 Diamond / Pearl</option>
           <option value="platinum">🌑 Platinum</option>
           <option value="heartgold-soulsilver">💛 HeartGold / SoulSilver</option>
           <option value="black-white">⚫ Black / White</option>
           <option value="black-2-white-2">🌀 Black 2 / White 2</option>
         </optgroup>
-        <optgroup label="─── Nintendo 3DS ───">
+        <optgroup label="── Nintendo 3DS ──">
           <option value="x-y">🔵 X / Y</option>
           <option value="omega-ruby-alpha-sapphire">🔴 Omega Ruby / Alpha Sapphire</option>
           <option value="sun-moon">☀️ Sun / Moon</option>
           <option value="ultra-sun-ultra-moon">🌙 Ultra Sun / Ultra Moon</option>
         </optgroup>
-        <optgroup label="─── Nintendo Switch ───">
+        <optgroup label="── Nintendo Switch ──">
           <option value="lets-go">🐾 Let's Go Pikachu / Eevee</option>
           <option value="sword-shield">⚔️ Sword / Shield</option>
           <option value="brilliant-diamond-shining-pearl">✨ Brilliant Diamond / Shining Pearl</option>
@@ -416,234 +264,266 @@ body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-
           <option value="scarlet-violet">🟠 Scarlet / Violet</option>
         </optgroup>
       </select>
-      <button class="ai-open-btn" onclick="openAI()">🤖 Ask AI</button>
+      <button class="tm-btn" onclick="openTM()">📀 TMs</button>
     </div>
-
-    <!-- Gen pills -->
     <div class="gen-pills" id="gpills">
-      <button class="gen-pill active" data-gen="all" onclick="setGen(this,'all')">⚡ All</button>
-      <button class="gen-pill" data-gen="1" onclick="setGen(this,'1')">Gen I</button>
-      <button class="gen-pill" data-gen="2" onclick="setGen(this,'2')">Gen II</button>
-      <button class="gen-pill" data-gen="3" onclick="setGen(this,'3')">Gen III</button>
-      <button class="gen-pill" data-gen="4" onclick="setGen(this,'4')">Gen IV</button>
-      <button class="gen-pill" data-gen="5" onclick="setGen(this,'5')">Gen V</button>
-      <button class="gen-pill" data-gen="6" onclick="setGen(this,'6')">Gen VI</button>
-      <button class="gen-pill" data-gen="7" onclick="setGen(this,'7')">Gen VII</button>
-      <button class="gen-pill" data-gen="8" onclick="setGen(this,'8')">Gen VIII</button>
-      <button class="gen-pill" data-gen="9" onclick="setGen(this,'9')">Gen IX</button>
+      <button class="gpill on" data-gen="all" onclick="setGen(this,'all')">⚡ All</button>
+      <button class="gpill" data-gen="1" onclick="setGen(this,'1')">Gen I</button>
+      <button class="gpill" data-gen="2" onclick="setGen(this,'2')">Gen II</button>
+      <button class="gpill" data-gen="3" onclick="setGen(this,'3')">Gen III</button>
+      <button class="gpill" data-gen="4" onclick="setGen(this,'4')">Gen IV</button>
+      <button class="gpill" data-gen="5" onclick="setGen(this,'5')">Gen V</button>
+      <button class="gpill" data-gen="6" onclick="setGen(this,'6')">Gen VI</button>
+      <button class="gpill" data-gen="7" onclick="setGen(this,'7')">Gen VII</button>
+      <button class="gpill" data-gen="8" onclick="setGen(this,'8')">Gen VIII</button>
+      <button class="gpill" data-gen="9" onclick="setGen(this,'9')">Gen IX</button>
     </div>
   </div>
-
-  <!-- ===== SCREEN ===== -->
   <div class="screen">
     <div class="screen-inner">
-      <div class="count-bar">
-        <span class="count-lbl">Showing</span>
-        <span class="count-num" id="cnt">— Pokémon</span>
-      </div>
+      <div class="count-bar"><span class="cnt-lbl">Showing</span><span class="cnt-num" id="cnt">—</span></div>
       <div class="pgrid" id="pgrid"></div>
       <button class="more-btn" id="more-btn" onclick="loadMore()" style="display:none">Load More ↓</button>
     </div>
   </div>
 </div>
 
-<!-- ===== DETAIL SHEET ===== -->
-<div class="overlay" id="det-ov">
-  <div class="sheet" id="det-sh">
+<!-- ===== DETAIL ===== -->
+<div class="ov" id="det-ov">
+  <div class="sheet">
     <div class="d-hero" id="dh">
       <div class="d-hero-bg" id="dhbg"></div>
       <div class="d-hero-ring"></div>
       <button class="d-close" onclick="closeDet()">✕</button>
-      <div class="d-num" id="dnum">#001</div>
-      <div class="d-name" id="dname">Bulbasaur</div>
+      <div class="d-num" id="dnum"></div>
+      <div class="d-name" id="dname"></div>
       <div class="d-types" id="dtypes"></div>
-      <div class="d-img-wrap">
-        <img class="d-img" id="dimg" src="" alt="">
-      </div>
+      <div class="d-img-wrap"><img class="d-img" id="dimg" src="" alt=""></div>
     </div>
-
     <div class="tab-bar">
-      <button class="tab-b on" onclick="showT('about')">About</button>
-      <button class="tab-b" onclick="showT('stats')">Stats</button>
-      <button class="tab-b" onclick="showT('evo')">Evolution</button>
-      <button class="tab-b" onclick="showT('moves')">Moves</button>
+      <button class="tb on" onclick="showT('about')">About</button>
+      <button class="tb" onclick="showT('stats')">Stats</button>
+      <button class="tb" onclick="showT('evo')">Evolution</button>
+      <button class="tb" onclick="showT('moves')">Moves</button>
     </div>
-
-    <div class="tab-p on" id="tp-about">
-      <div class="desc-box" id="ddesc">Loading…</div>
-      <div class="info-grid">
-        <div class="ibox"><div class="ibox-lbl">Height</div><div class="ibox-val" id="dh_">—</div></div>
-        <div class="ibox"><div class="ibox-lbl">Weight</div><div class="ibox-val" id="dw">—</div></div>
-        <div class="ibox"><div class="ibox-lbl">Category</div><div class="ibox-val" id="dgen" style="font-size:13px">—</div></div>
-        <div class="ibox"><div class="ibox-lbl">Abilities</div><div class="ibox-val" id="dab" style="font-size:12px">—</div></div>
+    <div class="tp on" id="tp-about">
+      <div class="desc-b" id="ddesc"></div>
+      <div class="ig">
+        <div class="ibox"><div class="ibox-lbl">Height</div><div class="ibox-val" id="dh_"></div></div>
+        <div class="ibox"><div class="ibox-lbl">Weight</div><div class="ibox-val" id="dw"></div></div>
+        <div class="ibox"><div class="ibox-lbl">Category</div><div class="ibox-val" id="dgn" style="font-size:13px"></div></div>
+        <div class="ibox"><div class="ibox-lbl">Abilities</div><div class="ibox-val" id="dab" style="font-size:12px"></div></div>
       </div>
-      <div class="sec">⚡ Weaknesses</div><div class="eff-row" id="dwk"></div>
+      <div class="sec-h">⚡ Weaknesses</div><div class="eff-row" id="dwk"></div>
       <div class="hr"></div>
-      <div class="sec">🛡 Resistances</div><div class="eff-row" id="drs"></div>
+      <div class="sec-h">🛡 Resistances</div><div class="eff-row" id="drs"></div>
       <div class="hr"></div>
-      <div class="sec">🚫 Immunities</div><div class="eff-row" id="dim"></div>
+      <div class="sec-h">🚫 Immunities</div><div class="eff-row" id="dim"></div>
     </div>
-
-    <div class="tab-p" id="tp-stats"><div id="dstats"></div></div>
-    <div class="tab-p" id="tp-evo"><div class="evo-chain" id="devo"></div></div>
-    <div class="tab-p" id="tp-moves">
-      <div class="mgame">Moves by level-up · <span id="dmgame">—</span></div>
+    <div class="tp" id="tp-stats">
+      <div class="stats-note">📊 <b>Base Stats</b> are fixed values for each Pokémon species — they don't change with level. Higher base stats = stronger Pokémon of that type. Your Pokémon's actual stats grow as they level up, using these as the foundation.</div>
+      <div id="dstats"></div>
+    </div>
+    <div class="tp" id="tp-evo"><div class="evo-chain" id="devo"></div></div>
+    <div class="tp" id="tp-moves">
+      <div class="mgame">Level-up moves · <span id="dmg">—</span> · <span style="color:#aaa">Tap a move for details</span></div>
       <div id="dmoves"></div>
     </div>
   </div>
 </div>
 
-<!-- ===== AI MODAL ===== -->
-<div class="ai-overlay" id="ai-ov">
-  <div class="ai-sheet">
-    <div class="ai-hdr">
-      <div class="ai-hdr-ico">🤖</div>
-      <div class="ai-hdr-txt"><h3>Pokémon Guide</h3><p>Ask anything about the games!</p></div>
-      <button class="ai-hclose" onclick="closeAI()">✕</button>
+<!-- ===== TM SHEET ===== -->
+<div class="ov" id="tm-ov" style="z-index:250;">
+  <div class="sheet tm-sheet-inner">
+    <div class="tm-hdr">
+      <div class="tm-hdr-ico">📀</div>
+      <div class="tm-hdr-txt"><h3>TM List</h3><p id="tm-game-lbl">Select a game version</p></div>
+      <button class="tm-hdr-close" onclick="closeTM()">✕</button>
     </div>
-    <div class="ai-gbar">
-      <label>Game:</label>
-      <select class="ai-gsel" id="ai-gs">
-        <option value="Red/Blue">🔴 Red / Blue</option>
-        <option value="Yellow">⚡ Yellow</option>
-        <option value="Gold/Silver">🌟 Gold / Silver</option>
-        <option value="Crystal">💎 Crystal</option>
-        <option value="Ruby/Sapphire">♦️ Ruby / Sapphire</option>
-        <option value="Emerald">💚 Emerald</option>
-        <option value="FireRed/LeafGreen">🔥 FireRed / LeafGreen</option>
-        <option value="Diamond/Pearl">💠 Diamond / Pearl</option>
-        <option value="Platinum">🌑 Platinum</option>
-        <option value="HeartGold/SoulSilver">💛 HeartGold / SoulSilver</option>
-        <option value="Black/White">⚫ Black / White</option>
-        <option value="Black2/White2">🌀 Black 2 / White 2</option>
-        <option value="X/Y">🔵 X / Y</option>
-        <option value="Omega Ruby/Alpha Sapphire">🔴 Omega Ruby / Alpha Sapphire</option>
-        <option value="Sun/Moon">☀️ Sun / Moon</option>
-        <option value="Ultra Sun/Ultra Moon">🌙 Ultra Sun / Ultra Moon</option>
-        <option value="Let's Go Pikachu/Let's Go Eevee">🐾 Let's Go Pikachu / Eevee</option>
-        <option value="Sword/Shield">⚔️ Sword / Shield</option>
-        <option value="Brilliant Diamond/Shining Pearl">✨ Brilliant Diamond / Shining Pearl</option>
-        <option value="Legends: Arceus">🏔️ Legends: Arceus</option>
-        <option value="Scarlet/Violet">🟠 Scarlet / Violet</option>
-      </select>
-    </div>
-    <div class="ai-quick">
-      <button class="ai-qchip" onclick="qask(this)">Where is the Poké Flute? 🎵</button>
-      <button class="ai-qchip" onclick="qask(this)">How to beat the Elite Four?</button>
-      <button class="ai-qchip" onclick="qask(this)">Where to find Eevee?</button>
-      <button class="ai-qchip" onclick="qask(this)">Best starter Pokémon?</button>
-      <button class="ai-qchip" onclick="qask(this)">How to get HM Surf?</button>
-      <button class="ai-qchip" onclick="qask(this)">How to evolve Haunter?</button>
-      <button class="ai-qchip" onclick="qask(this)">How to catch a shiny?</button>
-    </div>
-    <div class="ai-msgs" id="ai-msgs">
-      <div class="bubble b">👋 Hi! I'm your Pokémon guide! Ask me anything — walkthrough help, where to find items, how to evolve Pokémon, gym battle tips, and more! 🎮 Pick your game above!</div>
-    </div>
-    <div class="ai-inp-row">
-      <textarea class="ai-ta" id="ai-ta" placeholder="Ask anything about Pokémon…" rows="1"
-        onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAI();}"></textarea>
-      <button class="ai-send" onclick="sendAI()">
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-      </button>
-    </div>
+    <div class="tm-list" id="tm-list"><div class="tm-loading">Loading TMs…</div></div>
   </div>
 </div>
 
-<!-- ===== CAM MODAL ===== -->
-<div class="cam-ov" id="cam-ov">
-  <button class="cam-close" onclick="closeCam()">✕</button>
-  <div class="cam-ttl">📷 Who's That Pokémon?</div>
-  <div class="cam-sub">Upload or take a photo to identify it!</div>
-  <div class="cam-frame">
-    <div id="cam-ph">📷</div>
-    <img id="cam-prev" alt="">
-  </div>
-  <div class="cam-result" id="cam-res">
-    <p style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;color:rgba(255,255,255,0.35);margin-bottom:4px">Identified as</p>
-    <h3 id="cam-rn">—</h3>
-    <p id="cam-rp">—</p>
-    <button class="cam-vbtn" onclick="gotoId()">View in Pokédex 👉</button>
-  </div>
-  <div class="cam-btns">
-    <button class="cbtn-s" onclick="document.getElementById('cam-fin').click()">📁 Upload Photo</button>
-    <button class="cbtn-p" id="cam-idbtn" onclick="runId()" disabled>🔍 Identify!</button>
-  </div>
-  <input type="file" id="cam-fin" accept="image/*" capture="environment" onchange="onCamFile(event)">
-</div>
+
+
+<!-- Hidden canvas for iOS icon generation -->
+<canvas id="icon-canvas" width="180" height="180" style="display:none"></canvas>
 
 <script>
 // ===== CONSTANTS =====
 const GR={1:[1,151],2:[152,251],3:[252,386],4:[387,493],5:[494,649],6:[650,721],7:[722,809],8:[810,905],9:[906,1025]};
-const TC={
-  normal:{fighting:2,ghost:0},fire:{water:2,ground:2,rock:2,fire:.5,grass:.5,ice:.5,bug:.5,steel:.5,fairy:.5},
-  water:{electric:2,grass:2,fire:.5,water:.5,ice:.5,steel:.5},electric:{ground:2,electric:.5,flying:.5,steel:.5},
-  grass:{fire:2,ice:2,poison:2,flying:2,bug:2,water:.5,electric:.5,grass:.5,ground:.5},
-  ice:{fire:2,fighting:2,rock:2,steel:2,ice:.5},fighting:{flying:2,psychic:2,fairy:2,bug:.5,rock:.5,dark:.5},
-  poison:{ground:2,psychic:2,fighting:.5,poison:.5,bug:.5,grass:.5,fairy:.5},
-  ground:{water:2,grass:2,ice:2,electric:0,poison:.5,rock:.5},flying:{electric:2,ice:2,rock:2,ground:0,fighting:.5,bug:.5,grass:.5},
-  psychic:{bug:2,ghost:2,dark:2,fighting:.5,psychic:.5},bug:{fire:2,flying:2,rock:2,fighting:.5,ground:.5,grass:.5},
-  rock:{water:2,grass:2,fighting:2,ground:2,steel:2,normal:.5,fire:.5,poison:.5,flying:.5},
-  ghost:{ghost:2,dark:2,normal:0,fighting:0,poison:.5,bug:.5},dragon:{ice:2,dragon:2,fairy:2,fire:.5,water:.5,electric:.5,grass:.5},
-  dark:{fighting:2,bug:2,fairy:2,ghost:.5,dark:.5,psychic:0},
-  steel:{fire:2,fighting:2,ground:2,normal:.5,grass:.5,ice:.5,flying:.5,psychic:.5,bug:.5,rock:.5,dragon:.5,steel:.5,fairy:.5,poison:0,electric:.5},
-  fairy:{poison:2,steel:2,fighting:.5,bug:.5,dark:.5,dragon:0}
-};
+const GEN_NAMES={1:'Generation I',2:'Generation II',3:'Generation III',4:'Generation IV',5:'Generation V',6:'Generation VI',7:'Generation VII',8:'Generation VIII',9:'Generation IX'};
 const TCOL={normal:'#A8A878',fire:'#F08030',water:'#6890F0',electric:'#F8D030',grass:'#78C850',ice:'#98D8D8',fighting:'#C03028',poison:'#A040A0',ground:'#E0C068',flying:'#A890F0',psychic:'#F85888',bug:'#A8B820',rock:'#B8A038',ghost:'#705898',dragon:'#7038F8',dark:'#705848',steel:'#B8B8D0',fairy:'#EE99AC'};
+const TC={normal:{fighting:2,ghost:0},fire:{water:2,ground:2,rock:2,fire:.5,grass:.5,ice:.5,bug:.5,steel:.5,fairy:.5},water:{electric:2,grass:2,fire:.5,water:.5,ice:.5,steel:.5},electric:{ground:2,electric:.5,flying:.5,steel:.5},grass:{fire:2,ice:2,poison:2,flying:2,bug:2,water:.5,electric:.5,grass:.5,ground:.5},ice:{fire:2,fighting:2,rock:2,steel:2,ice:.5},fighting:{flying:2,psychic:2,fairy:2,bug:.5,rock:.5,dark:.5},poison:{ground:2,psychic:2,fighting:.5,poison:.5,bug:.5,grass:.5,fairy:.5},ground:{water:2,grass:2,ice:2,electric:0,poison:.5,rock:.5},flying:{electric:2,ice:2,rock:2,ground:0,fighting:.5,bug:.5,grass:.5},psychic:{bug:2,ghost:2,dark:2,fighting:.5,psychic:.5},bug:{fire:2,flying:2,rock:2,fighting:.5,ground:.5,grass:.5},rock:{water:2,grass:2,fighting:2,ground:2,steel:2,normal:.5,fire:.5,poison:.5,flying:.5},ghost:{ghost:2,dark:2,normal:0,fighting:0,poison:.5,bug:.5},dragon:{ice:2,dragon:2,fairy:2,fire:.5,water:.5,electric:.5,grass:.5},dark:{fighting:2,bug:2,fairy:2,ghost:.5,dark:.5,psychic:0},steel:{fire:2,fighting:2,ground:2,normal:.5,grass:.5,ice:.5,flying:.5,psychic:.5,bug:.5,rock:.5,dragon:.5,steel:.5,fairy:.5,poison:0,electric:.5},fairy:{poison:2,steel:2,fighting:.5,bug:.5,dark:.5,dragon:0}};
 const SCOL={hp:'#FF5959',attack:'#F5AC78',defense:'#FAE078','special-attack':'#9DB7F5','special-defense':'#A7DB8D',speed:'#FA92B2'};
 const SNMS={hp:'HP',attack:'ATK',defense:'DEF','special-attack':'Sp.ATK','special-defense':'Sp.DEF',speed:'SPD'};
 const GVMAP={'red-blue':'red-blue','yellow':'yellow','gold-silver':'gold-silver','crystal':'crystal','ruby-sapphire':'ruby-sapphire','emerald':'emerald','firered-leafgreen':'firered-leafgreen','diamond-pearl':'diamond-pearl','platinum':'platinum','heartgold-soulsilver':'heartgold-soulsilver','black-white':'black-white','black-2-white-2':'black-2-white-2','x-y':'x-y','omega-ruby-alpha-sapphire':'omega-ruby-alpha-sapphire','sun-moon':'sun-moon','ultra-sun-ultra-moon':'ultra-sun-ultra-moon','lets-go':'lets-go-pikachu-lets-go-eevee','sword-shield':'sword-shield','brilliant-diamond-shining-pearl':'brilliant-diamond-and-shining-pearl','legends-arceus':'legends-arceus','scarlet-violet':'scarlet-violet'};
 
 // ===== STATE =====
-let allPkmn=[], curGen='all', curGame='red-blue', offset=0, tcache={}, aiHist=[], identId=null;
-const PAGE=40;
+let allPkmn=[],curGen='all',curGame='red-blue',tcache={},moveCache={};
+let loadedGens=new Set(),allGensList=[1,2,3,4,5,6,7,8,9];
 
 // ===== BOOT =====
 document.addEventListener('DOMContentLoaded',async()=>{
-  showSkel(PAGE);
+  const savedGame=localStorage.getItem('poke_game');
+  if(savedGame){curGame=savedGame;document.getElementById('gsel').value=savedGame;}
+
+  generateIcon();
+
+  showSkel(40);
   try{
     const r=await fetch('https://pokeapi.co/api/v2/pokemon?limit=1025&offset=0');
     const d=await r.json();
     allPkmn=d.results.map((p,i)=>({name:p.name,id:i+1}));
     renderGrid();
   }catch(e){
-    document.getElementById('pgrid').innerHTML='<div class="empty-state"><div class="ei">😵</div><h3>No connection!</h3><p>Check your internet and reload.</p></div>';
+    document.getElementById('pgrid').innerHTML='<div class="empty-st"><div class="ei">😵</div><h3>No connection!</h3><p>Check your internet and reload.</p></div>';
   }
+
   const si=document.getElementById('srch');
   si.addEventListener('input',debounce(()=>{document.getElementById('srch-clr').style.display=si.value?'block':'none';renderGrid();},260));
 });
 
-function clrSearch(){const s=document.getElementById('srch');s.value='';document.getElementById('srch-clr').style.display='none';renderGrid();}
-function showSkel(n){document.getElementById('pgrid').innerHTML=Array(n).fill('<div class="skel"><div class="skel-top"></div><div class="skel-bot"><div class="skel-line"></div><div class="skel-line s"></div></div></div>').join('');}
+// ===== iOS ICON GENERATION =====
+function generateIcon(){
+  const canvas=document.getElementById('icon-canvas');
+  const ctx=canvas.getContext('2d');
+  const s=180;
 
-function getFilt(){
+  // Red gradient background
+  const grad=ctx.createRadialGradient(s/2,s/2,0,s/2,s/2,s/1.2);
+  grad.addColorStop(0,'#FF5733');
+  grad.addColorStop(1,'#B02808');
+  ctx.fillStyle=grad;
+  roundRect(ctx,0,0,s,s,30);
+  ctx.fill();
+
+  // White top half pokeball line
+  ctx.strokeStyle='rgba(255,255,255,0.25)';
+  ctx.lineWidth=12;
+  ctx.beginPath();
+  ctx.moveTo(0,s/2);
+  ctx.lineTo(s,s/2);
+  ctx.stroke();
+
+  // Center pokeball circle
+  ctx.beginPath();
+  ctx.arc(s/2,s/2,22,0,Math.PI*2);
+  ctx.fillStyle='white';
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(s/2,s/2,14,0,Math.PI*2);
+  ctx.fillStyle='#E3350D';
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(s/2,s/2,6,0,Math.PI*2);
+  ctx.fillStyle='white';
+  ctx.fill();
+
+  // Load starter sprites and draw them
+  const starters=[{id:1,x:18,y:90},{id:4,x:68,y:88},{id:7,x:118,y:90}];
+  let loaded=0;
+  starters.forEach(({id,x,y})=>{
+    const img=new Image();
+    img.crossOrigin='anonymous';
+    img.onload=()=>{
+      ctx.drawImage(img,x,y,46,46);
+      loaded++;
+      if(loaded===3){
+        const dataUrl=canvas.toDataURL('image/png');
+        document.getElementById('apple-touch-icon').href=dataUrl;
+      }
+    };
+    img.onerror=()=>{loaded++;};
+    img.src=`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
+  });
+}
+
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.lineTo(x+w-r,y);
+  ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h-r);
+  ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  ctx.lineTo(x+r,y+h);
+  ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+  ctx.lineTo(x,y+r);
+  ctx.quadraticCurveTo(x,y,x+r,y);
+  ctx.closePath();
+}
+
+// ===== GRID RENDERING =====
+function clrS(){document.getElementById('srch').value='';document.getElementById('srch-clr').style.display='none';renderGrid();}
+function showSkel(n){document.getElementById('pgrid').innerHTML=Array(n).fill('<div class="skel"><div class="sk-top"></div><div class="sk-bot"><div class="sk-line"></div><div class="sk-line s"></div></div></div>').join('');}
+
+function getFilt(gen){
   let l=allPkmn;
-  if(curGen!=='all'){const[a,b]=GR[curGen];l=l.filter(p=>p.id>=a&&p.id<=b);}
+  if(gen&&gen!=='all'){const[a,b]=GR[gen];l=l.filter(p=>p.id>=a&&p.id<=b);}
   const q=document.getElementById('srch').value.trim().toLowerCase();
   if(q)l=l.filter(p=>p.name.includes(q)||String(p.id).includes(q));
   return l;
 }
 
 function renderGrid(){
-  const l=getFilt(); offset=0;
-  const g=document.getElementById('pgrid'); g.innerHTML='';
-  document.getElementById('cnt').textContent=l.length+' Pokémon';
-  if(!l.length){g.innerHTML='<div class="empty-state"><div class="ei">🔍</div><h3>No Pokémon found</h3><p>Try a different name or filter</p></div>';document.getElementById('more-btn').style.display='none';return;}
-  l.slice(0,PAGE).forEach((p,i)=>{const c=mkCard(p.id,p.name);c.style.animationDelay=(i*15)+'ms';g.appendChild(c);});
-  offset=PAGE;
-  document.getElementById('more-btn').style.display=offset<l.length?'block':'none';
+  const g=document.getElementById('pgrid');
+  g.innerHTML='';
+  loadedGens=new Set();
+
+  const q=document.getElementById('srch').value.trim();
+  if(q){
+    // search mode: show all matches flat
+    const matches=getFilt('all');
+    document.getElementById('cnt').textContent=matches.length+' Pokémon';
+    matches.forEach((p,i)=>{const c=mkCard(p.id,p.name);c.style.animationDelay=(i*10)+'ms';g.appendChild(c);});
+    document.getElementById('more-btn').style.display='none';
+    return;
+  }
+
+  if(curGen!=='all'){
+    // Single gen: show all at once
+    const list=getFilt(curGen);
+    document.getElementById('cnt').textContent=list.length+' Pokémon';
+    if(!list.length){g.innerHTML='<div class="empty-st"><div class="ei">🔍</div><h3>No Pokémon found</h3><p>Try a different filter</p></div>';document.getElementById('more-btn').style.display='none';return;}
+    list.forEach((p,i)=>{const c=mkCard(p.id,p.name);c.style.animationDelay=(i*10)+'ms';g.appendChild(c);});
+    document.getElementById('more-btn').style.display='none';
+    return;
+  }
+
+  // "All" mode: load Gen I first, show "Load More" for rest
+  loadGenIntoGrid(1,g);
+  loadedGens.add(1);
+  document.getElementById('cnt').textContent=allPkmn.length+' Pokémon total';
+  const nextGenToLoad=allGensList.find(gn=>!loadedGens.has(gn));
+  document.getElementById('more-btn').style.display=nextGenToLoad?'block':'none';
+  document.getElementById('more-btn').textContent=nextGenToLoad?`Load ${GEN_NAMES[nextGenToLoad]} ↓`:'';
 }
 
 function loadMore(){
-  const l=getFilt(),g=document.getElementById('pgrid');
-  l.slice(offset,offset+PAGE).forEach((p,i)=>{const c=mkCard(p.id,p.name);c.style.animationDelay=(i*12)+'ms';g.appendChild(c);});
-  offset+=PAGE;
-  if(offset>=l.length)document.getElementById('more-btn').style.display='none';
+  const g=document.getElementById('pgrid');
+  const nextGen=allGensList.find(gn=>!loadedGens.has(gn));
+  if(!nextGen){document.getElementById('more-btn').style.display='none';return;}
+  loadGenIntoGrid(nextGen,g);
+  loadedGens.add(nextGen);
+  const nextNext=allGensList.find(gn=>!loadedGens.has(gn));
+  if(nextNext){document.getElementById('more-btn').textContent=`Load ${GEN_NAMES[nextNext]} ↓`;}
+  else{document.getElementById('more-btn').style.display='none';}
+}
+
+function loadGenIntoGrid(gen,g){
+  const list=getFilt(gen);
+  // Add divider
+  const div=document.createElement('div');
+  div.className='gen-divider';
+  div.innerHTML=`<span class="gen-divider-line"></span><span class="gen-divider-lbl">${GEN_NAMES[gen]}</span><span class="gen-divider-line"></span>`;
+  g.appendChild(div);
+  list.forEach((p,i)=>{const c=mkCard(p.id,p.name);c.style.animationDelay=(i*8)+'ms';g.appendChild(c);});
 }
 
 function mkCard(id,name){
   const d=document.createElement('div');
   d.className='pcard';
-  d.innerHTML=`<div class="card-top" id="ctop-${id}"><span class="card-num">#${String(id).padStart(3,'0')}</span><img class="card-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png" alt="${name}" loading="lazy" onerror="this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png'"></div><div class="card-bot"><div class="card-name">${name}</div><div class="type-row" id="ctr-${id}"><span style="display:inline-block;height:14px;width:44px;border-radius:8px;background:#F0F0F0"></span></div></div>`;
+  d.innerHTML=`<div class="ctop" id="ctop-${id}"><span class="cnum">#${String(id).padStart(3,'0')}</span><img class="cimg" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png" alt="${name}" loading="lazy" onerror="this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png'"></div><div class="cbot"><div class="cnm">${name}</div><div class="trow" id="ctr-${id}"><span style="display:inline-block;height:14px;width:44px;border-radius:8px;background:#F0F0F0"></span></div></div>`;
   d.onclick=()=>openDet(id);
   fetchTypes(id);
   return d;
@@ -663,40 +543,32 @@ async function fetchTypes(id){
     if(card)card.style.borderColor=TCOL[types[0]]+'44';
   }catch(e){}
 }
+function applyTypes(id,types){const el=document.getElementById('ctr-'+id);if(!el)return;el.innerHTML=types.map(t=>`<span class="tpill" style="background:${TCOL[t]||'#888'}">${t}</span>`).join('');}
 
-function applyTypes(id,types){
-  const el=document.getElementById('ctr-'+id);
-  if(!el)return;
-  el.innerHTML=types.map(t=>`<span class="tpill" style="background:${TCOL[t]||'#888'}">${t}</span>`).join('');
-}
-
-function setGen(btn,gen){
-  document.querySelectorAll('.gen-pill').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active'); curGen=gen; renderGrid();
-}
-function onGame(){curGame=document.getElementById('gsel').value;}
+function setGen(btn,gen){document.querySelectorAll('.gpill').forEach(b=>b.classList.remove('on'));btn.classList.add('on');curGen=gen;renderGrid();}
+function onGame(){curGame=document.getElementById('gsel').value;localStorage.setItem('poke_game',curGame);}
 
 // ===== DETAIL =====
 async function openDet(id){
   document.getElementById('det-ov').classList.add('open');
   document.body.style.overflow='hidden';
   showT('about');
-
   const nm=allPkmn[id-1]?.name||'';
   document.getElementById('dnum').textContent='#'+String(id).padStart(3,'0');
   document.getElementById('dname').textContent=nm;
   document.getElementById('dimg').src=`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
   ['dtypes','dwk','drs','dim'].forEach(x=>document.getElementById(x).innerHTML='');
-  ['ddesc','dh_','dw','dgen','dab'].forEach(x=>document.getElementById(x).textContent='Loading…');
-  document.getElementById('dstats').innerHTML='<p style="color:#ccc;padding:20px;text-align:center;font-weight:700">Loading…</p>';
-  document.getElementById('devo').innerHTML='<p style="color:#ccc;padding:20px;text-align:center;font-weight:700">Loading…</p>';
-  document.getElementById('dmoves').innerHTML='<p style="color:#ccc;padding:20px;text-align:center;font-weight:700">Loading…</p>';
+  document.getElementById('ddesc').textContent='Loading…';
+  ['dh_','dw','dgn','dab'].forEach(x=>document.getElementById(x).textContent='…');
+  document.getElementById('dstats').innerHTML='<p style="color:#ccc;padding:20px;text-align:center">Loading…</p>';
+  document.getElementById('devo').innerHTML='<p style="color:#ccc;padding:20px;text-align:center">Loading…</p>';
+  document.getElementById('dmoves').innerHTML='<p style="color:#ccc;padding:20px;text-align:center">Loading…</p>';
 
-  let pk=tcache[id]?.raw||await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`).then(r=>r.json());
-  if(!tcache[id])tcache[id]={};tcache[id].raw=pk;
+  let pk=tcache[id]?.raw;
+  if(!pk){pk=await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`).then(r=>r.json());if(!tcache[id])tcache[id]={};tcache[id].raw=pk;}
   const sp=await fetch(pk.species.url).then(r=>r.json());
-
   const types=pk.types.map(t=>t.type.name);
+
   document.getElementById('dtypes').innerHTML=types.map(t=>`<span class="d-tpill" style="background:${TCOL[t]||'#888'}">${t}</span>`).join('');
   document.getElementById('dhbg').style.background=TCOL[types[0]]||'#ccc';
 
@@ -705,10 +577,9 @@ async function openDet(id){
   document.getElementById('dh_').textContent=(pk.height/10).toFixed(1)+' m';
   document.getElementById('dw').textContent=(pk.weight/10).toFixed(1)+' kg';
   const gn=sp.genera?.find(g=>g.language.name==='en');
-  document.getElementById('dgen').textContent=gn?gn.genus:'—';
+  document.getElementById('dgn').textContent=gn?gn.genus:'—';
   document.getElementById('dab').textContent=pk.abilities.map(a=>a.ability.name.replace(/-/g,' ')).join(', ');
 
-  // Effectiveness
   const ef={};
   types.forEach(t=>Object.entries(TC[t]||{}).forEach(([a,m])=>ef[a]=(ef[a]||1)*m));
   const wk=[],rs=[],im=[];
@@ -718,112 +589,265 @@ async function openDet(id){
   document.getElementById('drs').innerHTML=rs.length?rs.map(({t,m})=>mkE(t,'r',m<=.25?'¼×':'½×')).join(''):'<span style="color:#ccc;font-size:13px;font-weight:700">None</span>';
   document.getElementById('dim').innerHTML=im.length?im.map(t=>mkE(t,'i','0×')).join(''):'<span style="color:#ccc;font-size:13px;font-weight:700">None</span>';
 
-  // Stats
   document.getElementById('dstats').innerHTML=pk.stats.map(s=>{
     const k=s.stat.name,v=s.base_stat,p=Math.min(100,(v/255)*100);
-    return `<div class="sb"><div class="sh"><span class="sn">${SNMS[k]||k}</span><span class="sv">${v}</span></div><div class="st"><div class="sf" style="width:${p}%;background:${SCOL[k]||'#aaa'}"></div></div></div>`;
+    return`<div class="sb"><div class="sh"><span class="sn">${SNMS[k]||k}</span><span class="sv">${v}</span></div><div class="st"><div class="sf" style="width:${p}%;background:${SCOL[k]||'#aaa'}"></div></div></div>`;
   }).join('');
 
-  // Moves
   const vg=GVMAP[curGame]||curGame;
   const gl=document.getElementById('gsel');
-  document.getElementById('dmgame').textContent=gl.options[gl.selectedIndex]?.text.replace(/^[^a-zA-Z]*/,'').trim()||curGame;
-  doMoves(pk.moves,vg);
-
-  // Evo async
+  document.getElementById('dmg').textContent=gl.options[gl.selectedIndex]?.text.replace(/^[^a-zA-Z]*/,'').trim()||curGame;
+  await renderMoves(pk.moves,vg);
   doEvo(sp.evolution_chain.url,id);
 }
 
-function doMoves(moves,vg){
+async function renderMoves(moves,vg){
   const lm=moves.filter(m=>m.version_group_details.some(d=>d.move_learn_method.name==='level-up'&&d.version_group.name===vg))
-    .map(m=>{const d=m.version_group_details.find(x=>x.move_learn_method.name==='level-up'&&x.version_group.name===vg);return{name:m.move.name,lv:d.level_learned_at};})
-    .sort((a,b)=>a.lv-b.lv);
+    .map(m=>{const d=m.version_group_details.find(x=>x.move_learn_method.name==='level-up'&&x.version_group.name===vg);return{name:m.move.name,url:m.move.url,lv:d.level_learned_at};}).sort((a,b)=>a.lv-b.lv);
+
+  let useList=lm;
+  let fallback=false;
   if(!lm.length){
     const fb=moves.filter(m=>m.version_group_details.some(d=>d.move_learn_method.name==='level-up'))
-      .map(m=>{const d=m.version_group_details.find(x=>x.move_learn_method.name==='level-up');return{name:m.move.name,lv:d.level_learned_at};}).sort((a,b)=>a.lv-b.lv).slice(0,20);
-    if(!fb.length){document.getElementById('dmoves').innerHTML='<div class="no-mv">No moves found for this game version.<br>Try selecting a different game.</div>';return;}
-    document.getElementById('dmoves').innerHTML='<div class="no-mv" style="margin-bottom:8px;font-size:12px">Showing moves from another version:</div>'+fb.map(r=>`<div class="mitem"><span class="mlv">${r.lv||'—'}</span><span class="mnm">${r.name.replace(/-/g,' ')}</span></div>`).join('');
-    return;
+      .map(m=>{const d=m.version_group_details.find(x=>x.move_learn_method.name==='level-up');return{name:m.move.name,url:m.move.url,lv:d.level_learned_at};}).sort((a,b)=>a.lv-b.lv).slice(0,25);
+    if(!fb.length){document.getElementById('dmoves').innerHTML='<div class="no-mv">No moves found. Try a different game version.</div>';return;}
+    useList=fb;fallback=true;
   }
-  document.getElementById('dmoves').innerHTML=lm.map(r=>`<div class="mitem"><span class="mlv">${r.lv||'—'}</span><span class="mnm">${r.name.replace(/-/g,' ')}</span></div>`).join('');
+
+  const container=document.getElementById('dmoves');
+  if(fallback)container.innerHTML='<div class="no-mv" style="font-size:12px;margin-bottom:8px;padding:8px">Showing moves from another version:</div>';
+  else container.innerHTML='';
+
+  useList.forEach(m=>{
+    const div=document.createElement('div');
+    div.className='mitem';
+    div.innerHTML=`<div class="mitem-head" onclick="toggleMove(this.parentElement,'${m.url}')"><span class="mlv">${m.lv||'—'}</span><span class="mnm">${m.name.replace(/-/g,' ')}</span><span class="m-tpill" id="mtp-${m.name}" style="background:#ddd;color:#999">…</span><span class="m-power" id="mpow-${m.name}">—</span></div><div class="mitem-body"><div class="mitem-body-inner" id="mbi-${m.name}"><div style="grid-column:1/-1;color:#ccc;text-align:center;font-size:13px;font-weight:700">Tap to load details…</div></div><div class="m-desc" id="mdesc-${m.name}"></div></div>`;
+    container.appendChild(div);
+    // Pre-load type for pill display
+    getMoveData(m.url).then(data=>{
+      if(data){
+        const tp=document.getElementById('mtp-'+m.name);
+        const pw=document.getElementById('mpow-'+m.name);
+        if(tp){tp.style.background=TCOL[data.type?.name]||'#888';tp.style.color='white';tp.textContent=data.type?.name||'?';}
+        if(pw)pw.textContent=data.power?data.power+'pw':'—';
+      }
+    });
+  });
+}
+
+async function toggleMove(item,url){
+  if(item.classList.toggle('open')){
+    const name=item.querySelector('.mnm').textContent.replace(/ /g,'-');
+    const bKey='mbi-'+name, dKey='mdesc-'+name;
+    const bEl=document.getElementById(bKey),dEl=document.getElementById(dKey);
+    const data=await getMoveData(url);
+    if(data&&bEl){
+      const acc=data.accuracy?data.accuracy+'%':'—';
+      const pp=data.pp||'—';
+      const pow=data.power||'—';
+      bEl.innerHTML=`<div class="mstat-box"><div class="mstat-lbl">Power</div><div class="mstat-val">${pow}</div></div><div class="mstat-box"><div class="mstat-lbl">Accuracy</div><div class="mstat-val">${acc}</div></div><div class="mstat-box"><div class="mstat-lbl">PP</div><div class="mstat-val">${pp}</div></div>`;
+      const flav=data.flavor_text_entries?.find(e=>e.language.name==='en');
+      if(dEl)dEl.textContent=flav?flav.flavor_text.replace(/[\f\n]/g,' '):'No description available.';
+    }
+  }
+}
+
+const moveDataCache={};
+async function getMoveData(url){
+  if(moveDataCache[url])return moveDataCache[url];
+  try{const r=await fetch(url);const d=await r.json();moveDataCache[url]=d;return d;}catch(e){return null;}
 }
 
 async function doEvo(url,curId){
   const chain=await fetch(url).then(r=>r.json());
-  const cont=document.getElementById('devo'); cont.innerHTML='';
+  const c=document.getElementById('devo');c.innerHTML='';
   const stg=[];
   function parse(n,tr=null){const id=+n.species.url.split('/').filter(Boolean).pop();stg.push({name:n.species.name,id,tr});n.evolves_to.forEach(nx=>{const d=nx.evolution_details[0];const t=d?.min_level?'Lv.'+d.min_level:d?.item?.name?d.item.name.replace(/-/g,' '):d?.trigger?.name||'?';parse(nx,t);});}
   parse(chain.chain);
-  if(stg.length<=1){cont.innerHTML='<p style="color:#bbb;text-align:center;font-size:14px;font-weight:700;padding:20px">This Pokémon does not evolve.</p>';return;}
+  if(stg.length<=1){c.innerHTML='<p style="color:#bbb;text-align:center;font-size:14px;font-weight:700;padding:20px">This Pokémon does not evolve.</p>';return;}
   stg.forEach((s,i)=>{
-    if(i>0){const a=document.createElement('div');a.className='evo-arr';a.innerHTML=`<span class="evo-arrow">→</span><span class="evo-lv">${s.tr}</span>`;cont.appendChild(a);}
+    if(i>0){const a=document.createElement('div');a.className='evo-arr';a.innerHTML=`<span class="evo-arrow">→</span><span class="evo-lv">${s.tr}</span>`;c.appendChild(a);}
     const n=document.createElement('div');n.className='evo-n'+(s.id===curId?' cur':'');
     n.innerHTML=`<img class="evo-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${s.id}.png" alt="${s.name}"><div class="evo-nm">${s.name}</div><div style="font-size:10px;color:#aaa">#${String(s.id).padStart(3,'0')}</div>`;
-    n.onclick=()=>{closeDet();setTimeout(()=>openDet(s.id),300);};cont.appendChild(n);
+    n.onclick=()=>{closeDet();setTimeout(()=>openDet(s.id),300);};c.appendChild(n);
   });
 }
 
 function showT(t){
   const ts=['about','stats','evo','moves'];
-  document.querySelectorAll('.tab-b').forEach((b,i)=>b.classList.toggle('on',ts[i]===t));
-  document.querySelectorAll('.tab-p').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tb').forEach((b,i)=>b.classList.toggle('on',ts[i]===t));
+  document.querySelectorAll('.tp').forEach(p=>p.classList.remove('on'));
   document.getElementById('tp-'+t).classList.add('on');
 }
 function closeDet(){document.getElementById('det-ov').classList.remove('open');document.body.style.overflow='';}
 document.getElementById('det-ov').addEventListener('click',e=>{if(e.target===document.getElementById('det-ov'))closeDet();});
 
-// ===== AI =====
-function openAI(){
-  document.getElementById('ai-ov').classList.add('open');
+// ===== TM BROWSER =====
+// TM data: game-specific TM lists with locations
+const TM_DATA={
+  'red-blue':[
+    {num:'TM01',name:'Mega Punch',type:'normal',power:80,accuracy:85,pp:20,desc:'A ramming attack that may cause the target to flinch.',where:'Mt. Moon, Celadon Dept. Store'},
+    {num:'TM02',name:'Razor Wind',type:'normal',power:80,accuracy:100,pp:10,desc:'A two-turn attack. The user whips up a whirlwind on the first turn, then attacks on the next turn.',where:'Celadon Dept. Store, Safari Zone'},
+    {num:'TM03',name:'Swords Dance',type:'normal',power:0,accuracy:0,pp:30,desc:'A frenetic dance to uplift the fighting spirit. It sharply raises the user\'s Attack stat.',where:'Celadon Dept. Store'},
+    {num:'TM04',name:'Whirlwind',type:'normal',power:0,accuracy:85,pp:20,desc:'The target is blown away, and a different Pokémon is forced to battle.',where:'Route 4'},
+    {num:'TM05',name:'Mega Kick',type:'normal',power:120,accuracy:75,pp:5,desc:'The target is attacked by a kick launched with muscle-packed power.',where:'Victory Road, Celadon Dept. Store'},
+    {num:'TM06',name:'Toxic',type:'poison',power:0,accuracy:85,pp:10,desc:'A move that leaves the target badly poisoned. Its poison damage worsens every turn.',where:'Safari Zone'},
+    {num:'TM07',name:'Horn Drill',type:'normal',power:0,accuracy:30,pp:5,desc:'The user stabs the foe with a horn that rotates like a drill. If it hits, the target faints.',where:'Safari Zone'},
+    {num:'TM08',name:'Body Slam',type:'normal',power:85,accuracy:100,pp:15,desc:'The user drops onto the target with its full body weight. This may leave the target with paralysis.',where:'SS Anne'},
+    {num:'TM09',name:'Take Down',type:'normal',power:90,accuracy:85,pp:20,desc:'A reckless, full-body charge attack for slamming into the target. It also damages the user a little.',where:'Route 12, Safari Zone'},
+    {num:'TM10',name:'Double-Edge',type:'normal',power:120,accuracy:100,pp:15,desc:'A reckless, life-risking tackle that also damages the user by a fairly large amount.',where:'Celadon Mansion'},
+    {num:'TM11',name:'BubbleBeam',type:'water',power:65,accuracy:100,pp:20,desc:'A spray of bubbles is forcefully ejected at the target. This may lower its Speed stat.',where:'Cerulean City Gym (Misty)'},
+    {num:'TM12',name:'Water Gun',type:'water',power:40,accuracy:100,pp:25,desc:'The target is blasted with a forceful shot of water.',where:'Mt. Moon'},
+    {num:'TM13',name:'Ice Beam',type:'ice',power:95,accuracy:100,pp:10,desc:'The target is struck with an icy-cold beam of energy. This may also leave the target frozen.',where:'Celadon Dept. Store, Seafoam Islands'},
+    {num:'TM14',name:'Blizzard',type:'ice',power:120,accuracy:90,pp:5,desc:'A howling blizzard is summoned to strike opposing Pokémon. This may also leave the opposing Pokémon frozen.',where:'Celadon Dept. Store'},
+    {num:'TM15',name:'Hyper Beam',type:'normal',power:150,accuracy:90,pp:5,desc:'The target is attacked with a powerful beam. The user can\'t move on the next turn.',where:'Celadon Dept. Store'},
+    {num:'TM16',name:'Pay Day',type:'normal',power:40,accuracy:100,pp:20,desc:'Numerous coins are hurled at the target to inflict damage. Money is earned after the battle.',where:'Route 12'},
+    {num:'TM17',name:'Submission',type:'fighting',power:80,accuracy:80,pp:20,desc:'The user grabs the target and recklessly dives for the ground. This also damages the user a little.',where:'Victory Road'},
+    {num:'TM18',name:'Counter',type:'fighting',power:0,accuracy:100,pp:20,desc:'A retaliation move that counters any physical attack, inflicting double the damage taken.',where:'Celadon Dept. Store'},
+    {num:'TM19',name:'Seismic Toss',type:'fighting',power:0,accuracy:100,pp:20,desc:'The target is thrown using the power of gravity. It inflicts damage equal to the user\'s level.',where:'Route 25'},
+    {num:'TM20',name:'Rage',type:'normal',power:20,accuracy:100,pp:20,desc:'As long as this move is in use, the power of rage raises the Attack stat each time the user is hit.',where:'Route 15'},
+    {num:'TM21',name:'Mega Drain',type:'grass',power:40,accuracy:100,pp:10,desc:'A nutrient-draining attack. The user\'s HP is restored by half the damage taken by the target.',where:'Celadon City Gym'},
+    {num:'TM22',name:'SolarBeam',type:'grass',power:120,accuracy:100,pp:10,desc:'In this two-turn attack, the user gathers light, then blasts a bundled beam on the next turn.',where:'Pokémon Mansion'},
+    {num:'TM23',name:'Dragon Rage',type:'dragon',power:0,accuracy:100,pp:10,desc:'This attack hits the target with a shock wave of pure rage. This attack always inflicts 40 HP damage.',where:'Celadon Dept. Store (Game Corner prize)'},
+    {num:'TM24',name:'Thunderbolt',type:'electric',power:95,accuracy:100,pp:15,desc:'A strong electric blast crashes down on the target. This may also leave the target with paralysis.',where:'Vermilion City Gym (Lt. Surge), Game Corner prize'},
+    {num:'TM25',name:'Thunder',type:'electric',power:120,accuracy:70,pp:10,desc:'A wicked thunderbolt is dropped on the target to inflict damage. This may also leave the target with paralysis.',where:'Celadon Dept. Store'},
+    {num:'TM26',name:'Earthquake',type:'ground',power:100,accuracy:100,pp:10,desc:'The user sets off an earthquake that strikes every Pokémon around it.',where:'Silph Co.'},
+    {num:'TM27',name:'Fissure',type:'ground',power:0,accuracy:30,pp:5,desc:'The user opens up a fissure in the ground and drops the target in. The target instantly faints if it hits.',where:'Safari Zone'},
+    {num:'TM28',name:'Dig',type:'ground',power:100,accuracy:100,pp:10,desc:'The user burrows, then attacks on the next turn. It can also be used to exit dungeons.',where:'Cerulean City (from rival)'},
+    {num:'TM29',name:'Psychic',type:'psychic',power:90,accuracy:100,pp:10,desc:'The target is hit by a strong telekinetic force. This may also lower the target\'s Sp. Def stat.',where:'Celadon Dept. Store, Saffron City'},
+    {num:'TM30',name:'Teleport',type:'psychic',power:0,accuracy:0,pp:20,desc:'Use it to flee from any wild Pokémon. It can also warp to the last Pokémon Center visited.',where:'Saffron City (from Silph scientist)'},
+    {num:'TM31',name:'Mimic',type:'normal',power:0,accuracy:0,pp:10,desc:'The user copies the move last used by the target. The move can be used during battle until the Pokémon is switched out.',where:'Saffron City'},
+    {num:'TM32',name:'Double Team',type:'normal',power:0,accuracy:0,pp:15,desc:'By moving rapidly, the user makes illusory copies of itself to raise its evasiveness.',where:'Celadon Dept. Store, Route 12 & 13'},
+    {num:'TM33',name:'Reflect',type:'psychic',power:0,accuracy:0,pp:20,desc:'A wondrous wall of light is put up to suppress damage from physical attacks for five turns.',where:'Celadon Dept. Store'},
+    {num:'TM34',name:'Bide',type:'normal',power:0,accuracy:0,pp:10,desc:'The user endures attacks for two turns, then strikes back to cause double the damage taken.',where:'Pewter City Gym (Brock)'},
+    {num:'TM35',name:'Metronome',type:'normal',power:0,accuracy:0,pp:10,desc:'The user waggles a finger and stimulates its brain into randomly using nearly any move.',where:'Celadon City (from person in building)'},
+    {num:'TM36',name:'Self-Destruct',type:'normal',power:200,accuracy:100,pp:5,desc:'The user attacks everything around it by causing an explosion. The user faints upon using this move.',where:'Silph Co.'},
+    {num:'TM37',name:'Egg Bomb',type:'normal',power:100,accuracy:75,pp:10,desc:'A large egg is hurled at the target with maximum force to inflict damage.',where:'Celadon Dept. Store'},
+    {num:'TM38',name:'Fire Blast',type:'fire',power:120,accuracy:85,pp:5,desc:'The target is attacked with an intense blast of all-consuming fire. This may leave the target with a burn.',where:'Cinnabar Island Gym (Blaine)'},
+    {num:'TM39',name:'Swift',type:'normal',power:60,accuracy:0,pp:20,desc:'Star-shaped rays are shot at the opposing Pokémon. This attack never misses.',where:'Route 12'},
+    {num:'TM40',name:'Skull Bash',type:'normal',power:130,accuracy:100,pp:10,desc:'The user tucks in its head to raise its Defense stat on the first turn, then rams the target on the next turn.',where:'Safari Zone'},
+    {num:'TM41',name:'Softboiled',type:'normal',power:0,accuracy:0,pp:10,desc:'The user restores its own HP by up to half of its max HP.',where:'Celadon City (move tutor)'},
+    {num:'TM42',name:'Dream Eater',type:'psychic',power:100,accuracy:100,pp:15,desc:'The user eats the dreams of a sleeping target. It absorbs half the damage caused to heal its own HP.',where:'Viridian City'},
+    {num:'TM43',name:'Sky Attack',type:'flying',power:140,accuracy:90,pp:5,desc:'A two-turn attack. The user soars, then strikes its target on the next turn. Critical hits land more easily.',where:'Victory Road'},
+    {num:'TM44',name:'Rest',type:'psychic',power:0,accuracy:0,pp:10,desc:'The user goes to sleep for two turns. This fully restores the user\'s HP and heals any status conditions.',where:'Celadon Dept. Store'},
+    {num:'TM45',name:'Thunder Wave',type:'electric',power:0,accuracy:90,pp:20,desc:'A weak electric charge is launched at the target. This may also leave the target with paralysis.',where:'Route 24, Celadon Dept. Store'},
+    {num:'TM46',name:'Psywave',type:'psychic',power:0,accuracy:80,pp:15,desc:'The target is attacked with an odd psychic wave. The attack varies in intensity.',where:'Fuchsia City Gym (Koga)'},
+    {num:'TM47',name:'Explosion',type:'normal',power:250,accuracy:100,pp:5,desc:'The user attacks everything around it by causing a tremendously large explosion. The user faints.',where:'Saffron City (from Silph scientist)'},
+    {num:'TM48',name:'Rock Slide',type:'rock',power:75,accuracy:90,pp:10,desc:'Large boulders are hurled at the opposing Pokémon to inflict damage. This may also make the opposing Pokémon flinch.',where:'Pewter City Museum'},
+    {num:'TM49',name:'Tri Attack',type:'normal',power:80,accuracy:100,pp:10,desc:'The user strikes with a simultaneous three-beam attack. May inflict burn, freeze, or paralysis.',where:'Silph Co.'},
+    {num:'TM50',name:'Substitute',type:'normal',power:0,accuracy:0,pp:10,desc:'The user makes a copy of itself using some of its HP. The copy serves as the user\'s decoy.',where:'Celadon Mansion'}
+  ],
+  'default':[
+    {num:'TM01',name:'Work Up',type:'normal',power:0,accuracy:0,pp:30,desc:'Raises the user\'s Attack and Special Attack stats.',where:'Check an in-game guide for this version.'},
+  ]
+};
+
+// Comprehensive TM data for Let's Go
+TM_DATA['lets-go']=[
+  {num:'TM01',name:'Headbutt',type:'normal',power:70,accuracy:100,pp:15,desc:'The user sticks out its head and attacks by charging straight into the target.',where:'Celadon City Game Corner (10,000 coins)'},
+  {num:'TM02',name:'Taunt',type:'dark',power:0,accuracy:100,pp:20,desc:'The target is taunted into a rage that allows it to use only attack moves for three turns.',where:'Route 5 (Camper Ricky)'},
+  {num:'TM03',name:'Helping Hand',type:'normal',power:0,accuracy:0,pp:20,desc:'A move that boosts the power of the ally\'s attack in a Double Battle.',where:'Pokémon Centers (purchase)'},
+  {num:'TM04',name:'Teleport',type:'psychic',power:0,accuracy:0,pp:20,desc:'Instantly warp to any previously-visited Pokémon Center.',where:'Route 9 (talk to Hiker after defeating)'},
+  {num:'TM05',name:'Rest',type:'psychic',power:0,accuracy:0,pp:10,desc:'The user sleeps for two turns, fully restoring its HP and healing all status conditions.',where:'S.S. Anne'},
+  {num:'TM06',name:'Light Screen',type:'psychic',power:0,accuracy:0,pp:30,desc:'A wondrous wall of light is put up to reduce damage from special attacks for five turns.',where:'Celadon Department Store (₽30,000)'},
+  {num:'TM07',name:'Protect',type:'normal',power:0,accuracy:0,pp:10,desc:'Enables the user to evade all attacks. Its chance of failing rises if it is used in succession.',where:'Celadon Department Store (₽30,000)'},
+  {num:'TM08',name:'Substitute',type:'normal',power:0,accuracy:0,pp:10,desc:'The user makes a copy of itself using some of its HP. The copy serves as the user\'s decoy.',where:'Saffron City (Silph Co., 7F)'},
+  {num:'TM09',name:'Reflect',type:'psychic',power:0,accuracy:0,pp:20,desc:'A wondrous wall of light is put up to reduce damage from physical attacks for five turns.',where:'Celadon Department Store (₽30,000)'},
+  {num:'TM10',name:'Dig',type:'ground',power:80,accuracy:100,pp:10,desc:'The user burrows into the ground, then attacks on the next turn.',where:'Vermilion City (man near the dock)'},
+  {num:'TM11',name:'Will-O-Wisp',type:'fire',power:0,accuracy:85,pp:15,desc:'The user shoots a sinister flame at the target to inflict a burn.',where:'Pokémon Tower (Lavender Town, 5F)'},
+  {num:'TM12',name:'Facade',type:'normal',power:70,accuracy:100,pp:20,desc:'An attack move that inflicts double the damage if the user is poisoned, burned, or has paralysis.',where:'Fuchsia City Gym (defeat Koga)'},
+  {num:'TM13',name:'Brick Break',type:'fighting',power:75,accuracy:100,pp:15,desc:'The user attacks with a swift chop. It can also break any barrier such as Light Screen and Reflect.',where:'Rock Tunnel (B1F)'},
+  {num:'TM14',name:'Blizzard',type:'ice',power:110,accuracy:70,pp:5,desc:'A howling blizzard is summoned to strike opposing Pokémon. This may also leave opposing Pokémon frozen.',where:'Celadon Department Store (₽70,000)'},
+  {num:'TM15',name:'Hyperbeam',type:'normal',power:150,accuracy:90,pp:5,desc:'The target is attacked with a powerful beam. The user can\'t move on the next turn.',where:'Celadon Department Store (₽90,000)'},
+  {num:'TM16',name:'Thunder Wave',type:'electric',power:0,accuracy:90,pp:20,desc:'A weak electric charge is launched at the target. This may also leave the target with paralysis.',where:'Cerulean City (from Professor Oak\'s aide on Nugget Bridge)'},
+  {num:'TM17',name:'Dragon Tail',type:'dragon',power:60,accuracy:90,pp:10,desc:'The target is knocked away, and a different Pokémon is dragged out.',where:'Route 23'},
+  {num:'TM18',name:'U-turn',type:'bug',power:70,accuracy:100,pp:20,desc:'After making its attack, the user rushes back to switch places with a party Pokémon in waiting.',where:'Silph Co. (5F)'},
+  {num:'TM19',name:'Iron Tail',type:'steel',power:100,accuracy:75,pp:15,desc:'The target is slammed with a steel-hard tail. This may also lower the target\'s Defense stat.',where:'Celadon City Game Corner (prize)'},
+  {num:'TM20',name:'Dark Pulse',type:'dark',power:80,accuracy:100,pp:15,desc:'The user releases a horrible aura imbued with dark thoughts. This may also make the target flinch.',where:'Pokémon Mansion (Cinnabar Island, B1F)'},
+  {num:'TM21',name:'Foul Play',type:'dark',power:95,accuracy:100,pp:15,desc:'The user turns the target\'s power against it. The higher the target\'s Attack stat, the greater the damage.',where:'Route 12 (defeat Lass Susie)'},
+  {num:'TM22',name:'Rock Slide',type:'rock',power:75,accuracy:90,pp:10,desc:'Large boulders are hurled at the opposing Pokémon to inflict damage. This may also make them flinch.',where:'Mt. Moon (B2F)'},
+  {num:'TM23',name:'Thunder Punch',type:'electric',power:75,accuracy:100,pp:15,desc:'The user punches the target with a burning fist. This may also leave the target with paralysis.',where:'Celadon City Game Corner (prize)'},
+  {num:'TM24',name:'X-Scissor',type:'bug',power:80,accuracy:100,pp:15,desc:'The user slashes at the target by crossing its scythes or claws as if they were a pair of scissors.',where:'Silph Co. (9F)'},
+  {num:'TM25',name:'Waterfall',type:'water',power:80,accuracy:100,pp:15,desc:'The user charges at the target and may make it flinch.',where:'Seafoam Islands (B4F, hidden item)'},
+  {num:'TM26',name:'Poison Jab',type:'poison',power:80,accuracy:100,pp:20,desc:'The target is stabbed with a tentacle or arm steeped in poison. This may also poison the target.',where:'Route 6 (defeat Youngster Mikey)'},
+  {num:'TM27',name:'Toxic',type:'poison',power:0,accuracy:90,pp:10,desc:'A move that leaves the target badly poisoned. Its poison damage worsens every turn.',where:'Fuschia City Gym (defeat Koga), or Safari Zone'},
+  {num:'TM28',name:'Tri Attack',type:'normal',power:80,accuracy:100,pp:10,desc:'The user strikes with a simultaneous three-beam attack. May inflict burn, freeze, or paralysis.',where:'Silph Co. (3F)'},
+  {num:'TM29',name:'Scald',type:'water',power:80,accuracy:100,pp:15,desc:'The user shoots boiling hot water at its target. This may also leave the target with a burn.',where:'Route 25'},
+  {num:'TM30',name:'Bulk Up',type:'fighting',power:0,accuracy:0,pp:20,desc:'The user tenses its muscles to bulk up its body, raising both its Attack and Defense stats.',where:'Route 10 (defeat Hiker Marcos)'},
+  {num:'TM31',name:'Fire Punch',type:'fire',power:75,accuracy:100,pp:15,desc:'The target is punched with a fiery fist. This may also leave the target with a burn.',where:'Celadon City Game Corner (prize)'},
+  {num:'TM32',name:'Calm Mind',type:'psychic',power:0,accuracy:0,pp:20,desc:'The user quietly focuses its mind and calms its spirit to raise its Sp. Atk and Sp. Def stats.',where:'Saffron City Gym (defeat Sabrina)'},
+  {num:'TM33',name:'Swords Dance',type:'normal',power:0,accuracy:0,pp:20,desc:'A frenetic dance to uplift the fighting spirit. It sharply raises the user\'s Attack stat.',where:'Route 16 (defeat Biker Dez)'},
+  {num:'TM34',name:'Soft-Boiled',type:'normal',power:0,accuracy:0,pp:10,desc:'The user restores its own HP by up to half of its max HP.',where:'Cerulean City (behind Cut tree)'},
+  {num:'TM35',name:'Ice Punch',type:'ice',power:75,accuracy:100,pp:15,desc:'The target is punched with an icy fist. This may also leave the target frozen.',where:'Celadon City Game Corner (prize)'},
+  {num:'TM36',name:'Thunder Bolt',type:'electric',power:90,accuracy:100,pp:15,desc:'A strong electric blast crashes down on the target. This may also leave the target with paralysis.',where:'Vermilion City Gym (defeat Lt. Surge)'},
+  {num:'TM37',name:'Flamethrower',type:'fire',power:90,accuracy:100,pp:15,desc:'The target is scorched with an intense blast of fire. This may also leave the target with a burn.',where:'Cinnabar Island Gym (defeat Blaine)'},
+  {num:'TM38',name:'Thunder',type:'electric',power:110,accuracy:70,pp:10,desc:'A wicked thunderbolt is dropped on the target. This may also leave the target with paralysis.',where:'Power Plant'},
+  {num:'TM39',name:'Outrage',type:'dragon',power:120,accuracy:100,pp:10,desc:'The user rampages and attacks for two to three turns. It then becomes confused.',where:'Route 23'},
+  {num:'TM40',name:'Psychic',type:'psychic',power:90,accuracy:100,pp:10,desc:'The target is hit by a strong telekinetic force. This may also lower the target\'s Sp. Def stat.',where:'Saffron City (Mr. Psychic\'s house)'},
+  {num:'TM41',name:'Earthquake',type:'ground',power:100,accuracy:100,pp:10,desc:'The user sets off an earthquake that strikes all Pokémon around it.',where:'Silph Co. (6F)'},
+  {num:'TM42',name:'Self-Destruct',type:'normal',power:200,accuracy:100,pp:5,desc:'The user attacks by exploding. The user faints upon using this move.',where:'Pokémon Mansion (3F)'},
+  {num:'TM43',name:'Shadow Ball',type:'ghost',power:80,accuracy:100,pp:15,desc:'The user hurls a shadowy blob at the target. This may also lower the target\'s Sp. Def stat.',where:'Pokémon Tower (Lavender Town)'},
+  {num:'TM44',name:'Play Rough',type:'fairy',power:90,accuracy:90,pp:10,desc:'The user plays rough with the target and attacks it. This may also lower the target\'s Attack stat.',where:'Route 4 (defeat Beauty Devon)'},
+  {num:'TM45',name:'Solar Beam',type:'grass',power:120,accuracy:100,pp:10,desc:'In this two-turn attack, the user gathers light, then blasts a bundled beam on the next turn.',where:'Pokémon Mansion (Cinnabar Island, 1F)'},
+  {num:'TM46',name:'Fire Blast',type:'fire',power:110,accuracy:85,pp:5,desc:'The target is attacked with an intense blast of all-consuming fire. This may leave the target with a burn.',where:'Celadon Department Store (₽70,000)'},
+  {num:'TM47',name:'Surf',type:'water',power:90,accuracy:100,pp:15,desc:'The user attacks everything around it by swamping its surroundings with a giant wave.',where:'Safari Zone (Fuchsia City)'},
+  {num:'TM48',name:'Hyper Fang',type:'normal',power:80,accuracy:90,pp:15,desc:'The user bites hard on the target with its sharp front fangs. This may also make the target flinch.',where:'Route 22'},
+  {num:'TM49',name:'Superpower',type:'fighting',power:120,accuracy:100,pp:5,desc:'The user attacks the target with great power. However, this also lowers the user\'s Attack and Defense stats.',where:'Route 7 (defeat Lass Elina)'},
+  {num:'TM50',name:'Roost',type:'flying',power:0,accuracy:0,pp:10,desc:'The user lands and rests its body. This move restores the user\'s HP by up to half of its max HP.',where:'Route 16'}
+];
+
+function getTMsForGame(game){
+  // Map game key to TM data key
+  const map={'red-blue':'red-blue','yellow':'red-blue','gold-silver':'gold-silver','crystal':'gold-silver','ruby-sapphire':'ruby-sapphire','emerald':'emerald','firered-leafgreen':'firered-leafgreen','diamond-pearl':'diamond-pearl','platinum':'platinum','heartgold-soulsilver':'heartgold-soulsilver','black-white':'black-white','black-2-white-2':'black-2-white-2','x-y':'x-y','omega-ruby-alpha-sapphire':'omega-ruby-alpha-sapphire','sun-moon':'sun-moon','ultra-sun-ultra-moon':'ultra-sun-ultra-moon','lets-go':'lets-go','sword-shield':'sword-shield','brilliant-diamond-shining-pearl':'diamond-pearl','legends-arceus':'legends-arceus','scarlet-violet':'scarlet-violet'};
+  return TM_DATA[map[game]||'default']||TM_DATA['red-blue'];
+}
+
+function openTM(){
+  document.getElementById('tm-ov').classList.add('open');
   document.body.style.overflow='hidden';
-  const gs=document.getElementById('gsel');
-  const lbl=gs.options[gs.selectedIndex]?.text.replace(/^[^a-zA-Z]*/,'').trim()||'';
-  const as=document.getElementById('ai-gs');
-  for(let o of as.options){if(o.textContent.replace(/^[^a-zA-Z]*/,'').trim()===lbl){as.value=o.value;break;}}
+  renderTMs();
 }
-function closeAI(){document.getElementById('ai-ov').classList.remove('open');document.body.style.overflow='';}
-function qask(btn){document.getElementById('ai-ta').value=btn.textContent.replace(/[^\w\s?'\/!]/g,'').trim();sendAI();}
+function closeTM(){document.getElementById('tm-ov').classList.remove('open');document.body.style.overflow='';}
+document.getElementById('tm-ov').addEventListener('click',e=>{if(e.target===document.getElementById('tm-ov'))closeTM();});
 
-async function sendAI(){
-  const inp=document.getElementById('ai-ta');
-  const msg=inp.value.trim();if(!msg)return;
-  inp.value='';
-  const game=document.getElementById('ai-gs').value;
-  addBubble('u',msg);
-  aiHist.push({role:'user',content:msg});
-  const ty=addTyping();
-  try{
-    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:`You are a friendly, enthusiastic Pokémon guide for kids and families. The player is playing: ${game}. Help with: walkthroughs, item locations, Pokémon locations, evolutions, gym tips, HMs/TMs, and strategies specific to ${game}. Be fun, use some emojis, keep answers clear.`,messages:aiHist.slice(-12)})});
-    const d=await res.json();
-    const reply=d.content?.map(c=>c.text||'').join('')||"I'm having trouble, try again!";
-    ty.remove();addBubble('b',reply);aiHist.push({role:'assistant',content:reply});
-  }catch(e){ty.remove();addBubble('b','⚠️ No connection — check your internet!');}
-}
-function addBubble(role,txt){const c=document.getElementById('ai-msgs');const d=document.createElement('div');d.className='bubble '+role;d.textContent=txt;c.appendChild(d);c.scrollTop=c.scrollHeight;return d;}
-function addTyping(){const c=document.getElementById('ai-msgs');const d=document.createElement('div');d.className='typing-bub';d.innerHTML='<div class="tdot"></div><div class="tdot"></div><div class="tdot"></div>';c.appendChild(d);c.scrollTop=c.scrollHeight;return d;}
+function renderTMs(){
+  const gl=document.getElementById('gsel');
+  const gameLbl=gl.options[gl.selectedIndex]?.text.replace(/^[^a-zA-Z]*/,'').trim()||curGame;
+  document.getElementById('tm-game-lbl').textContent=gameLbl;
+  const tms=getTMsForGame(curGame);
+  const container=document.getElementById('tm-list');
+  container.innerHTML='';
 
-// ===== CAM =====
-let camB64=null;
-function openCam(){document.getElementById('cam-ov').classList.add('open');document.body.style.overflow='hidden';rstCam();}
-function closeCam(){document.getElementById('cam-ov').classList.remove('open');document.body.style.overflow='';}
-function rstCam(){camB64=null;identId=null;document.getElementById('cam-prev').style.display='none';document.getElementById('cam-ph').style.display='block';document.getElementById('cam-res').style.display='none';document.getElementById('cam-idbtn').disabled=true;document.getElementById('cam-idbtn').textContent='🔍 Identify!';}
-function onCamFile(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{camB64=ev.target.result;const p=document.getElementById('cam-prev');p.src=camB64;p.style.display='block';document.getElementById('cam-ph').style.display='none';document.getElementById('cam-res').style.display='none';document.getElementById('cam-idbtn').disabled=false;};r.readAsDataURL(f);}
-async function runId(){
-  if(!camB64)return;
-  const btn=document.getElementById('cam-idbtn');btn.textContent='⏳ Thinking…';btn.disabled=true;
-  try{
-    const b64=camB64.split(',')[1],mt=camB64.split(';')[0].split(':')[1];
-    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:400,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:mt,data:b64}},{type:'text',text:'Identify the Pokémon in this image. Reply ONLY with valid JSON: {"name":"bulbasaur","id":1,"confidence":"high","note":"brief note"}. Official lowercase name with hyphens. If not a Pokémon use id:0.'}]}]})});
-    const d=await res.json();
-    const txt=d.content?.map(c=>c.text||'').join('').replace(/```json|```/g,'').trim()||'{}';
-    const result=JSON.parse(txt);
-    document.getElementById('cam-res').style.display='block';
-    if(result.id>0){document.getElementById('cam-rn').textContent=result.name.replace(/-/g,' ');document.getElementById('cam-rp').textContent=`Confidence: ${result.confidence} · ${result.note||''}`;identId=result.id;}
-    else{document.getElementById('cam-rn').textContent='Unknown Pokémon';document.getElementById('cam-rp').textContent=result.note||'Could not identify a Pokémon here.';identId=null;}
-  }catch(e){document.getElementById('cam-res').style.display='block';document.getElementById('cam-rn').textContent='Error';document.getElementById('cam-rp').textContent='Check your internet connection.';}
-  btn.textContent='🔍 Identify!';btn.disabled=false;
+  if(!tms||!tms.length){container.innerHTML='<div class="tm-empty"><div class="ei">📀</div><p>No TM data for this game yet.</p></div>';return;}
+
+  tms.forEach(tm=>{
+    const div=document.createElement('div');
+    div.className='tm-item';
+    div.innerHTML=`<div class="tm-item-head" onclick="toggleTM(this.parentElement)">
+      <span class="tm-num">${tm.num}</span>
+      <span class="tm-nm">${tm.name}</span>
+      <span class="tm-tpill" style="background:${TCOL[tm.type]||'#888'}">${tm.type}</span>
+    </div>
+    <div class="tm-body">
+      <div class="tm-body-inner">
+        <div class="tm-stats-row">
+          <div class="tm-stat-box"><div class="tm-stat-lbl">Power</div><div class="tm-stat-val">${tm.power||'—'}</div></div>
+          <div class="tm-stat-box"><div class="tm-stat-lbl">Accuracy</div><div class="tm-stat-val">${tm.accuracy?tm.accuracy+'%':'—'}</div></div>
+          <div class="tm-stat-box"><div class="tm-stat-lbl">PP</div><div class="tm-stat-val">${tm.pp||'—'}</div></div>
+        </div>
+        <div class="tm-desc">${tm.desc}</div>
+        <div class="tm-where">
+          <div class="tm-where-lbl">📍 Where to Find</div>
+          <div class="tm-where-txt">${tm.where}</div>
+        </div>
+      </div>
+    </div>`;
+    container.appendChild(div);
+  });
 }
-function gotoId(){if(!identId)return;closeCam();setTimeout(()=>openDet(identId),300);}
+
+function toggleTM(item){item.classList.toggle('open');}
+
 
 // ===== UTILS =====
 function debounce(fn,d){let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),d);};}
